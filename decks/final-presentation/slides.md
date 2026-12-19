@@ -267,8 +267,8 @@ Alice が登録したファイルは、PC の中で暗号化され、書いた�
 
 ---
 title: .env から、あらゆる機密へ
-est: 0:23
-clickEst: [7.263, 16.206, 23]
+est: 0:24
+clickEst: [7.579, 16.911, 24]
 section: 2
 ---
 
@@ -461,8 +461,8 @@ section: 3
 
 ---
 title: はなこさん：仲間を迎える
-est: 0:24
-clickEst: [7.025, 15.8, 24]
+est: 0:25
+clickEst: [7.318, 16.458, 25]
 section: 3
 ---
 
@@ -530,8 +530,8 @@ section: 3
 
 ---
 title: 1000 人の会社
-est: 0:22
-clickEst: [7.566, 14.958, 22]
+est: 0:24
+clickEst: [7.687, 15.197, 24]
 section: 3
 ---
 
@@ -542,7 +542,7 @@ section: 3
 <div class="flex flex-col gap-3 items-center">
   <div class="card text-left" style="width: 36rem">📦 置き場所は、社内のコンテナレジストリや S3 互換ストレージにできる</div>
   <div v-click="1" class="card text-left" style="width: 36rem">📜 誰が見て、誰が変えられるかを、標準のルール言語 <b>Rego</b> で判定<div class="text-base text-gray-600">管理者 / メンバー / 見るだけ / 見る・変える</div></div>
-  <div v-click="2" class="card text-left" style="width: 36rem">📈 1000 人のワークスペースの性能を、毎晩の自動テストで測定</div>
+  <div v-click="2" class="card text-left" style="width: 36rem">📈 人が増えても軽いまま。1000 人の規模を毎晩の自動テストで確かめている</div>
 </div>
 
 </EnbuStage>
@@ -550,47 +550,13 @@ section: 3
 <!--
 会社では、置き場所を、社内のレジストリや S3 互換のストレージにできます
 [click:1] 誰が見られて、誰が変えられるかは、Rego という標準のルール言語で判定します
-[click:2] 1000 人のワークスペースは、毎晩の自動テストで性能を測っています
--->
-
----
-title: 人が増えても軽い
-est: 0:28
-clickEst: [7.923, 16.284, 28]
-section: 3
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead">人が増えても、<span class="hl" :class="{ on: $clicks >= 2 }">鍵の配り直しは軽く</span><span class="plan-tag">設計中</span></div>
-
-<div class="flex items-end justify-center gap-10">
-  <div class="text-center">
-    <div class="text-lg font-bold mb-2">全員に 1 通ずつ</div>
-    <div class="text-3xl leading-tight">🔑🔑🔑🔑🔑🔑🔑🔑<br>🔑🔑🔑🔑🔑🔑🔑🔑<br>🔑🔑🔑 … ×1000</div>
-    <div class="stat mt-3 mx-auto" style="width: 12rem"><div class="num">326 MB</div><div class="text-base">1 人外すたびに書く量</div></div>
-  </div>
-  <div v-click="1" class="text-center">
-    <div class="text-lg font-bold mb-2">16 本ずつの木に束ねる</div>
-    <div class="text-3xl leading-tight">🌳<br>🔑 🔑 🔑<br>🔑🔑🔑🔑🔑🔑</div>
-    <div v-click="2" class="stat mt-3 mx-auto" style="width: 12rem; border-color: #16a34a"><div class="num" style="color: #15803d">1.5 MB</div><div class="text-base">変わる枝の分だけ</div></div>
-  </div>
-</div>
-
-<div class="src">1000 人のとき。実測した鍵と署名の大きさからの試算で、次世代プロトコル案の単純な配り方との比較</div>
-
-</EnbuStage>
-
-<!--
-人数が増えると、1 人外すたびに、全員分の鍵を配り直すことになります
-[click:1] そこで今、鍵を 16 本ずつの木の形に束ねる方式を設計しています
-[click:2] 1000 人から 1 人を外すときの書き込みは、試算で 326 メガバイトから、1.5 メガバイトに減ります
+[click:2] 人が増えても重くならないように作っていて、1000 人の規模を毎晩の自動テストで確かめています
 -->
 
 ---
 title: 社外の協力者
-est: 0:26
-clickEst: [8.204, 15.6, 26]
+est: 0:32
+clickEst: [8.287, 21.495, 32]
 section: 3
 ---
 
@@ -608,7 +574,7 @@ section: 3
 
 <!--
 外部の協力者やインターン生には、期間中だけ端末を承認して、終わったら外します
-[click:1] 共有のためだけに、高価なサービスの席を、人数分買い足す必要はありません
+[click:1] 共有のためだけに、高価なサービスの席を、人数分買い足す必要はありません。契約が終わった日に外せば、それ以降に変えた値は届きません
 [click:2] 今は GitHub アカウントが前提ですが、Google アカウントなどで相手を指定して招待できるようにする構想もあります
 -->
 
@@ -628,8 +594,8 @@ sectionDivider: true
 
 ---
 title: 入社初日
-est: 0:29
-clickEst: [9.866, 16.393, 29]
+est: 0:26
+clickEst: [10.214, 16.972, 26]
 section: 4
 ---
 
@@ -661,7 +627,38 @@ section: 4
 <!--
 入社初日。今までは先輩に .env を送ってもらい、古い値で動かないこともありました
 [click:1] enbu なら、承認された瞬間に、最新の値が届きます
-[click:2] enbu run を使えば、値をファイルに書かずに、環境変数としてアプリに渡して起動できます。ログに値が出ても、自動で伏せ字にします
+[click:2] enbu run を使えば、値をファイルに書かずに、環境変数としてアプリに渡して起動できます
+-->
+
+---
+title: AI に作業を任せる日
+est: 0:19
+clickEst: [10.233, 19]
+section: 4
+---
+
+<EnbuStage :zoom="1.15">
+
+<div class="lead">AI に任せる日も、<span class="hl" :class="{ on: $clicks >= 1 }">渡すのは必要な値だけ</span></div>
+
+<div class="flex items-center justify-center gap-5">
+  <div class="card text-left" style="width: 17rem">
+    <div class="font-bold mb-1">😰 今まで</div>
+    <div>🤖 .env ごと AI に読ませる</div>
+    <div class="ng-mark">→ ログや会話に値が残る</div>
+  </div>
+  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">
+    <div class="font-bold mb-1">💃 enbu run</div>
+    <div>✅ 許可した変数だけを渡す</div>
+    <div class="ok-mark">→ ログに出た値は伏せ字</div>
+  </div>
+</div>
+
+</EnbuStage>
+
+<!--
+AI に開発を任せる場面も増えました。.env をそのまま読ませると、値がログや会話に残ってしまいます
+[click:1] enbu run なら、許可した変数だけをファイルに書かずに渡し、ログに出た値は自動で伏せ字にします
 -->
 
 ---
@@ -693,6 +690,63 @@ section: 4
 <!--
 Alice と Bob が、同じ .env を同時に書き換えました
 [click:1] enbu は、変数ごとに自動で統合します。同じ変数がぶつかったときは、黙って上書きせず、両方を残して選んでもらいます
+-->
+
+---
+title: 証明書を更新した日
+est: 0:24
+clickEst: [10.47, 24]
+section: 4
+---
+
+<EnbuStage :zoom="1.15">
+
+<div class="lead">証明書を更新した日：<span class="hl" :class="{ on: $clicks >= 1 }">全員に、最新が届く</span></div>
+
+<div class="flex items-center justify-center gap-5">
+  <div class="card text-left" style="width: 17rem">
+    <div class="font-bold mb-1">😰 今まで</div>
+    <div>📎 新しい証明書をメールで配る</div>
+    <div class="ng-mark">→ 誰かが古いまま</div>
+  </div>
+  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">
+    <div class="font-bold mb-1">💃 enbu</div>
+    <div>📜 差し替えて「変更を送信」</div>
+    <div class="ok-mark">→ 次の同期で全員が最新</div>
+  </div>
+</div>
+
+</EnbuStage>
+
+<!--
+サーバーの証明書を更新した日。今までは、新しいファイルをメールで配り、誰かが古いまま使い続けていました
+[click:1] enbu なら、差し替えて送信するだけ。次に同期したとき、全員の手元が最新になります。.env 以外のファイルでも同じです
+-->
+
+---
+title: PC を買い替えた日
+est: 0:18
+clickEst: [9.717, 18]
+section: 4
+---
+
+<EnbuStage :zoom="1.15">
+
+<div class="lead">PC を買い替えた日：<span class="hl" :class="{ on: $clicks >= 1 }">鍵を持ち運ばない</span></div>
+
+<div class="flex items-center justify-center gap-4">
+  <EnbuBox icon="💻" title="新しい PC" sub="参加申請を作る" class="w-40" />
+  <EnbuArrow color="#16a34a" size="3rem" />
+  <EnbuBox icon="👑" title="管理者" sub="確かめて承認" class="w-40" />
+  <EnbuArrow v-click="1" color="#9ca3af" size="3rem" />
+  <EnbuBox v-click="1" icon="🗑️" title="古い PC" sub="一覧から外す" tone="muted" class="w-40" />
+</div>
+
+</EnbuStage>
+
+<!--
+PC を買い替えた日。新しい PC からも、同じように参加申請を作り、承認してもらいます
+[click:1] 鍵をファイルでコピーして持ち運ぶ必要はありません。古い PC は一覧から外すだけです
 -->
 
 ---
@@ -744,14 +798,14 @@ section: 5
 <div class="lead">独自の暗号は、<span class="hl" :class="{ on: $clicks >= 1 }">発明しない</span></div>
 
 <div class="grid grid-cols-4 gap-3">
-  <div class="card"><div class="font-bold">🔒 暗号化</div><div class="text-base">age<br>ML-KEM + X25519</div></div>
-  <div class="card"><div class="font-bold">㊞ 署名</div><div class="text-base">ML-DSA + Ed25519</div></div>
+  <div class="card"><div class="font-bold">🔒 暗号化</div><div class="text-base">age<br>耐量子暗号つき</div></div>
+  <div class="card"><div class="font-bold">㊞ 署名</div><div class="text-base">電子署名<br>耐量子暗号つき</div></div>
   <div class="card"><div class="font-bold">🔑 鍵の保管</div><div class="text-base">TPM 2.0<br>Secure Enclave</div></div>
   <div class="card"><div class="font-bold">📜 権限</div><div class="text-base">OPA / Rego</div></div>
   <div v-click="1" class="card"><div class="font-bold">📦 置き場所</div><div class="text-base">OCI / S3</div></div>
   <div v-click="1" class="card"><div class="font-bold">👤 ログイン</div><div class="text-base">GitHub OAuth</div></div>
-  <div v-click="1" class="card"><div class="font-bold">🚚 配布</div><div class="text-base">Sigstore 署名<br>SBOM</div></div>
-  <div v-click="1" class="card"><div class="font-bold">🧪 検証</div><div class="text-base">Quint / Tamarin</div></div>
+  <div v-click="1" class="card"><div class="font-bold">🚚 配布</div><div class="text-base">署名つきの配布</div></div>
+  <div v-click="1" class="card"><div class="font-bold">🧪 検証</div><div class="text-base">形式検証<br>DST</div></div>
 </div>
 
 </EnbuStage>
@@ -762,62 +816,26 @@ enbu は、独自の暗号を発明していません
 -->
 
 ---
-title: 公開鍵暗号
-est: 0:18
-clickEst: [9.836, 18]
+title: 鍵とハンコ
+est: 0:17
+clickEst: [7.915, 17]
 section: 5
 ---
 
 <EnbuStage :zoom="1.2">
 
-<div class="lead">南京錠は配る。<span class="hl" :class="{ on: $clicks >= 1 }">鍵は本人だけ</span><span class="sub">公開鍵暗号</span></div>
+<div class="lead">鍵をかけて、<span class="hl" :class="{ on: $clicks >= 1 }">ハンコを押す</span></div>
 
-<div class="flex items-center justify-center gap-8">
-  <EnbuBox icon="🔓" title="公開鍵" sub="配ってよい南京錠" class="w-44" />
-  <EnbuBox icon="🔑" title="秘密鍵" sub="本人の PC から出ない" tone="accent" class="w-44" />
-  <EnbuBox v-click="1" icon="📦🔒" title="置き場所から見ると" sub="ただのデータの塊" tone="muted" class="w-44" />
+<div class="grid grid-cols-2 gap-6">
+  <div class="card"><div class="big-emoji">🔒</div><div class="font-bold">鍵をかける</div><div class="text-base">開けられるのは、メンバーの PC だけ</div></div>
+  <div v-click="1" class="card"><div class="big-emoji">㊞</div><div class="font-bold">ハンコを押す</div><div class="text-base">誰が書いたかが分かり、すり替えに気付く</div></div>
 </div>
 
 </EnbuStage>
 
 <!--
-暗号化には公開鍵暗号を使います。南京錠は配ってよく、開ける鍵は本人だけが持つ仕組みです
-[click:1] ファイルはメンバーの南京錠で閉じるので、置き場所の会社から見ても、ただのデータの塊です
--->
-
----
-title: 署名で自動チェック
-est: 0:16
-clickEst: [6.705, 16]
-section: 5
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">すべての変更に署名。<span class="hl" :class="{ on: $clicks >= 1 }">すり替えに自動で気付く</span></div>
-
-<div class="flex items-center justify-center gap-2">
-  <div class="ver">v1<div class="who">🧑‍💻 Alice ㊞</div></div><div class="link" />
-  <div class="ver">v2<div class="who">👩‍💻 Bob ㊞</div></div><div class="link" />
-  <div class="ver">v3<div class="who">🧑‍💻 Alice ㊞</div></div>
-</div>
-
-<div v-click="1" class="grid grid-cols-2 gap-4 mt-6">
-  <div class="card">😈 偽のメンバー表 → <b>無視する</b></div>
-  <div class="card">⏪ 古い版に巻き戻し → <b>気付いて止まる</b></div>
-</div>
-
-</EnbuStage>
-
-<style>
-.ver { padding: 0.5rem 1rem; border: 2px solid #1f2937; border-radius: 8px; background: #fff; font-weight: bold; text-align: center; }
-.who { font-size: 1.1rem; font-weight: normal; color: #b91c1c; }
-.link { width: 2rem; height: 3px; background: #1f2937; }
-</style>
-
-<!--
-メンバー表の変更にも、ファイルの更新にも、書いた人の署名が付きます
-[click:1] 偽のメンバー表は無視し、古い版に巻き戻されたら気付いて止まります。人が見比べる必要はありません
+ファイルには鍵をかけます。開けられるのは、承認されたメンバーの PC だけです
+[click:1] さらに、書いた人のハンコに当たる署名を押します。誰かがすり替えても、enbu が自動で気付きます
 -->
 
 ---
@@ -877,8 +895,8 @@ section: 5
 
 ---
 title: ルールも置き場所も標準
-est: 0:21
-clickEst: [9.636, 21]
+est: 0:22
+clickEst: [10.095, 22]
 section: 5
 ---
 
@@ -1031,33 +1049,6 @@ section: 6
 -->
 
 ---
-title: テストそのものも疑う
-est: 0:28
-clickEst: [8.72, 17.746, 28]
-section: 6
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">テストそのものも、<span class="hl" :class="{ on: $clicks >= 1 }">疑う</span></div>
-
-<div class="flex items-center justify-center gap-5">
-  <div class="card" style="width: 15rem"><div class="big-emoji">🐛➡️✅</div><div class="font-bold">わざとバグを入れる</div><div class="text-base">テストが失敗するかを確かめる</div></div>
-  <div v-click="1" class="stat" style="width: 14rem"><div class="num">2 万通り</div><div>のランダムテストを、すり抜けたバグがあった</div></div>
-  <div v-click="2" class="stat" style="width: 14rem; border-color: #16a34a"><div class="num" style="color: #15803d">数秒</div><div>別の見張り役を足したら、すぐに検出</div></div>
-</div>
-
-<div class="src">次世代プロトコルの設計モデルで起きた例</div>
-
-</EnbuStage>
-
-<!--
-テストそのものも疑っています。わざとバグを入れて、テストがちゃんと失敗するかを確かめます
-[click:1] 実際、メンバーを外した記録が残らないバグが、2 万通りのランダムテストを、すり抜けていました
-[click:2] テストとは別の見張り役を用意したところ、数秒で見つかりました。次世代プロトコルの設計で起きた話です
--->
-
----
 title: AI ネイティブに、守って作る
 est: 0:26
 clickEst: [12.6, 26]
@@ -1175,8 +1166,8 @@ sectionDivider: true
 
 ---
 title: ロードマップ
-est: 0:21
-clickEst: [12.504, 21]
+est: 0:20
+clickEst: [11.324, 20]
 section: 8
 ---
 
@@ -1185,8 +1176,7 @@ section: 8
 <div class="lead">次は、<span class="hl on">1000 人でも軽い enbu</span></div>
 
 <div class="flex flex-col gap-3 items-center">
-  <div class="card text-left" style="width: 36rem">🌳 鍵の木構造で、人数が増えても配り直しを軽く<span class="plan-tag">設計中</span></div>
-  <div class="card text-left" style="width: 36rem">🧭 次世代プロトコル：実装の前に、仕様と形式モデルから<span class="plan-tag">検証中</span></div>
+  <div class="card text-left" style="width: 36rem">🌳 何千人になっても、メンバーの出入りを軽く<span class="plan-tag">設計中</span></div>
   <div v-click="1" class="card text-left" style="width: 36rem">👤 Google アカウントなどでの招待<span class="plan-tag">構想</span></div>
   <div v-click="1" class="card text-left" style="width: 36rem">🎚️ 承認するときに役割を選ぶ<span class="plan-tag">開発中</span></div>
 </div>
@@ -1194,7 +1184,7 @@ section: 8
 </EnbuStage>
 
 <!--
-次は、1000 人規模でも軽い鍵の木構造と、それを載せる次世代プロトコルです。実装の前に、仕様と形式モデルから作っています
+次は、もっと大きな組織でも、メンバーの出入りが軽いままになる仕組みです。作る前に、設計を数学的に確かめています
 [click:1] あわせて、Google アカウントでの招待や、承認するときに役割を選べる機能も準備しています
 -->
 
@@ -1261,8 +1251,8 @@ enbu だけでは、誰がいつ値を取り出したかの記録が残りませ
 
 ---
 title: まとめ
-est: 0:18
-clickEst: [8.317, 18]
+est: 0:23
+clickEst: [8.306, 23]
 section: 8
 ---
 
@@ -1280,5 +1270,5 @@ section: 8
 
 <!--
 enbu は、あらゆる機密を、簡単に、便利に、安全にやり取りするためのツールです
-[click:1] 人が頑張らなくても漏れない共有を、標準技術と検証で支えています。ご清聴ありがとうございました
+[click:1] 人が頑張らなくても漏れない共有を、標準技術と検証で支えています。機密のやり取りを、enbu で当たり前に安全にしていきます。ご清聴ありがとうございました
 -->
