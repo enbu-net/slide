@@ -12,6 +12,7 @@
 - 要るもの: aoikane(github.com/a-kaibu/aoikane)と ffmpeg。
 """
 import argparse
+import atexit
 import hashlib
 import json
 import math
@@ -75,8 +76,11 @@ def segment_clicks(part):
 
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(CACHE, exist_ok=True)
-# mp3 はいったん作業用のフォルダに作る。--measure や尺の検証で止まったときは、発表用の音声を変えない
-STAGE = tempfile.mkdtemp(dir=CACHE, prefix='stage-')
+# mp3 はいったん作業用のフォルダに作る。--measure や尺の検証で止まったときは、発表用の音声を変えない。
+# os.replace で入れ替えられるよう、作業用のフォルダは発表用のフォルダと同じ場所(デッキの中)に置く
+STAGE = tempfile.mkdtemp(dir=DECK, prefix='.voice-stage-')
+# 途中で例外や中断(パイプの切断など)があっても、作業用のフォルダは残さない
+atexit.register(shutil.rmtree, STAGE, ignore_errors=True)
 jobs = []
 for i, part in enumerate(parts):
     for j, seg in enumerate(segments(part)):
@@ -176,6 +180,14 @@ for i, (part, est) in enumerate(zip(parts, ests)):
     new = re.sub(r'^clickEst: .*\n?', '', new, flags=re.M)
     new = re.sub(r'^(est: .*)$', lambda m: m[0] + '\nclickEst: ' + json.dumps(ends), new, count=1, flags=re.M)
     out.append(new)
+# 検証がすべて通ったので、音声を発表用のフォルダに入れ替え、使われなくなった音声を消す
+names = {name for name, _ in jobs}
+for name in names:
+    os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
+shutil.rmtree(STAGE, ignore_errors=True)
+for f in os.listdir(OUT):
+    if f.endswith('.mp3') and f[:-4] not in names:
+        os.remove(os.path.join(OUT, f))
 # 途中で失敗しても slides.md を壊さないよう、同じフォルダの一時ファイルに書いてから置き換える
 fd, tmp = tempfile.mkstemp(dir=DECK, prefix='.slides-', suffix='.md')
 try:
@@ -186,14 +198,6 @@ try:
 finally:
     if os.path.exists(tmp):
         os.remove(tmp)
-# 検証がすべて通ったので、音声を発表用のフォルダに入れ替え、使われなくなった音声を消す
-names = {name for name, _ in jobs}
-for name in names:
-    os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
-shutil.rmtree(STAGE, ignore_errors=True)
-for f in os.listdir(OUT):
-    if f.endswith('.mp3') and f[:-4] not in names:
-        os.remove(os.path.join(OUT, f))
 # テスト(tests/final-presentation-timing.test.ts)が、各段階の枠に音声が収まるかを確かめるのに使う
 with open(os.path.join(DECK, 'voice-durations.json'), 'w', encoding='utf-8') as f:
     json.dump({'gap': GAP, 'total': args.total, 'durations': {k: round(v, 3) for k, v in sorted(durations.items())}}, f, indent=1)
