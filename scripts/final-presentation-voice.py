@@ -207,19 +207,21 @@ BACKUP = tempfile.mkdtemp(dir=DECK, prefix='.voice-old-')
 atexit.register(shutil.rmtree, BACKUP, ignore_errors=True)
 old = [f for f in os.listdir(OUT) if f.endswith('.mp3')]
 placed = []
-# 置き換えに成功したもの。退避用のコピーが書き終わってから置き換えるので、ここに載ったものだけ戻せばよい
+# 退避用のコピーを書き終えて、置き換えに入ったもの。ここに載ったものだけ戻せばよい
 swapped = []
 try:
     for f in old:
         os.replace(os.path.join(OUT, f), os.path.join(BACKUP, f))
     for name in names:
-        os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
+        # 置き換える前に記録する(途中で中断されても、戻す対象から漏れないように)
         placed.append(name + '.mp3')
+        os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
     for kept, target, new in (('slides.md', SLIDES, slides_tmp), ('voice-durations.json', DURATIONS, durations_tmp)):
         if os.path.exists(target):
             shutil.copy2(target, os.path.join(BACKUP, kept))
-        os.replace(new, target)
+        # 退避が書き終わってから、置き換える前に記録する
         swapped.append((kept, target))
+        os.replace(new, target)
 except BaseException:
     # 途中まで入れ替えたものを戻す(元の音声・slides.md・JSON)
     for f in placed:

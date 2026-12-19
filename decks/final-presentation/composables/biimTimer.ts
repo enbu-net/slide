@@ -5,8 +5,8 @@ import { reactive, ref } from 'vue'
 export const elapsed = ref(0) // ms
 export const running = ref(false)
 /**
- * オートの読み上げが Space を待っている間は true。
- * そのあいだの矢印キーでの下見で、タイマーが勝手に動き出さないようにする(開始は音声の再生と同時)
+ * オートの読み上げがタイマーを受け持っている間は true(開始前・再生待ち・再生に失敗したときも含む)。
+ * そのあいだは矢印キーの移動でタイマーを動かさない。開始は音声の再生と同時
  */
 export const autoStartHeld = ref(false)
 /** "ページ番号:クリック番号" -> 終えた瞬間のタイマー値(ms) */
@@ -54,8 +54,8 @@ export function toggle(currentNo: number, click = 0) {
     recordSplit(currentNo, click)
     return
   }
-  // 再開したら、停止で確定した段階だけ進行中に戻す
-  if (pausedKey != null)
+  // 同じ段階で再開したら、停止で確定した記録だけ進行中に戻す(別の段階へ動いてからの再開では残す)
+  if (pausedKey != null && pausedKey === key)
     delete splits[pausedKey]
   pausedKey = null
   base = elapsed.value

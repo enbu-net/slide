@@ -217,7 +217,21 @@ export class VoiceController {
       this.deps.toggleTimer()
     this.changed()
     if (this.phase === 'playing') {
-      this.audio.play().catch(() => {})
+      const mine = this.attempt
+      this.audio.play().then(() => {
+        if (mine !== this.attempt || !this.blocked)
+          return
+        this.blocked = false
+        this.changed()
+      }).catch((e: unknown) => {
+        if (mine !== this.attempt || (e as { name?: string } | null)?.name === 'AbortError')
+          return
+        // 再開できなかったら、タイマーも止めて「読み上げを始める」を出す
+        this.blocked = true
+        if (this.deps.running())
+          this.deps.toggleTimer()
+        this.changed()
+      })
     }
     else if (this.phase === 'waiting') {
       this.waitThenAdvance()

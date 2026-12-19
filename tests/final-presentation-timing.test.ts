@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { slideSteps } from '../decks/final-presentation/composables/splitSteps.ts'
-import { parseEst } from '../decks/final-presentation/composables/biimTimer.ts'
+import { elapsed, parseEst, recordSplit, reset, running, splitKey, splits, toggle } from '../decks/final-presentation/composables/biimTimer.ts'
 import { AutoSchedule } from '../decks/final-presentation/composables/autoSchedule.ts'
 
 // liveSlide.ts は Slidev のクライアントを読み込むので、parseComments と同じ規則をここに写す
@@ -96,4 +96,21 @@ test('auto mode played straight through ends at 15:00 even with load delays', ()
   }
   // 最初の読み込みの遅れはタイマー開始前なので除くと、ちょうど 900 秒
   assert.ok(Math.abs(now - 80 - 900_000) < 1, `${now}`)
+})
+
+test('resuming on another step keeps the split the pause recorded', () => {
+  globalThis.requestAnimationFrame ??= (() => 1) as typeof requestAnimationFrame
+  globalThis.cancelAnimationFrame ??= (() => {}) as typeof cancelAnimationFrame
+  reset()
+  elapsed.value = 1000
+  toggle(1, 0) // 動かす
+  toggle(1, 0) // 1 段目で止める → 1 段目の記録ができる
+  const kept = splits[splitKey(1, 0)]
+  assert.ok(kept != null)
+  toggle(1, 1) // 止めたまま 2 段目へ動いてから再開
+  assert.equal(splits[splitKey(1, 0)], kept)
+  toggle(1, 1)
+  reset()
+  assert.equal(running.value, false)
+  void recordSplit
 })

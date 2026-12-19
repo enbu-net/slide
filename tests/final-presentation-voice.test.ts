@@ -70,6 +70,7 @@ function simulate() {
   }
   let pos = 0
   const played: string[] = []
+  let failPlay = false
 
   class FakeAudio implements AudioLike {
     src = ''
@@ -78,6 +79,8 @@ function simulate() {
     private ending: number | undefined
     private listeners: (() => void)[] = []
     play() {
+      if (failPlay)
+        return Promise.reject(Object.assign(new Error('blocked'), { name: 'NotAllowedError' }))
       const name = this.src.replace(/^voice\/|\.mp3$/g, '')
       if (this.remaining == null) {
         assert.ok(name in durations, `no audio ${this.src}`)
@@ -156,7 +159,7 @@ function simulate() {
       e.fn()
     }
   }
-  return { voice, runUntil, elapsed, get now() { return now }, get pos() { return pos }, get running() { return running }, played }
+  return { voice, runUntil, elapsed, get now() { return now }, get pos() { return pos }, get running() { return running }, played, failNext: (v: boolean) => { failPlay = v } }
 }
 
 const segmentCount = Object.keys(durations).length
@@ -210,4 +213,24 @@ test('without auto mode, Space is left to Slidev to step forward', () => {
   assert.equal(sim.voice.handlesSpace(), false)
   assert.equal(sim.voice.auto, false)
   assert.equal(sim.voice.space(), false)
+})
+
+test('if narration cannot resume, the timer stops and the retry button shows', async () => {
+  const sim = simulate()
+  sim.voice.space()
+  await sim.runUntil(3_000) // 最初のセリフの途中
+  sim.voice.space() // 一時停止
+  sim.failNext(true)
+  sim.voice.space() // 再開しようとして失敗
+  await sim.runUntil(sim.now + 10)
+  assert.equal(sim.voice.blocked, true)
+  assert.equal(sim.running, false)
+  const frozen = sim.elapsed()
+  await sim.runUntil(sim.now + 5_000)
+  assert.equal(sim.elapsed(), frozen)
+  sim.failNext(false)
+  sim.voice.play() // 「読み上げを始める」
+  await sim.runUntil(sim.now + 10)
+  assert.equal(sim.voice.blocked, false)
+  assert.equal(sim.running, true)
 })

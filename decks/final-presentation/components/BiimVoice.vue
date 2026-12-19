@@ -58,7 +58,7 @@ const state = computed(() => {
   }
 })
 
-watch(() => state.value.waitingForStart, held => { autoStartHeld.value = held }, { immediate: true })
+watch(() => state.value.enabled && state.value.auto, held => { autoStartHeld.value = held }, { immediate: true })
 
 watch([currentPage, clicks], ([page, click], [previousPage, previousClick]) => {
   voice.moved(page < previousPage || (page === previousPage && click < previousClick))
@@ -101,8 +101,8 @@ onBeforeUnmount(() => {
 
 <template>
   <button v-if="state.waitingForStart" class="biim-voice start" @click="voice.start()">▶ スペースで再生</button>
-  <button v-else-if="state.blocked" class="biim-voice start" @click="voice.play()">▶ 読み上げを始める</button>
   <button v-else-if="state.paused" class="biim-voice start" @click="voice.resume()">⏸ 一時停止中(スペースで再開)</button>
+  <button v-else-if="state.blocked" class="biim-voice start" @click="voice.play()">▶ 読み上げを始める</button>
   <span v-else-if="state.enabled" class="biim-voice" :title="state.auto ? '読み上げ(オートモード)' : '読み上げ'">{{ state.auto ? '▶︎🔊' : '🔊' }}</span>
 </template>
 
