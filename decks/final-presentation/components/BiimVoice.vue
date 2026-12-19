@@ -4,7 +4,7 @@ import { useNav } from '@slidev/client'
 import { useLiveSlide } from '../composables/liveSlide'
 import { getElapsed, running, toggle } from '../composables/biimTimer'
 import { useSplitPlan } from '../composables/useSplitPlan'
-import { AutoSchedule } from '../composables/autoSchedule'
+import { VoiceController } from '../composables/voiceController'
 
 // あかねボイスの読み上げ(public/voice/sNN_J.mp3、NN = ページ、J = そのページの何個目のセリフか)。
 // final-presentation では、開いた時点で読み上げとオートモードが ON。
@@ -14,179 +14,53 @@ import { AutoSchedule } from '../composables/autoSchedule'
 // - a キーでオートモードを切り替える。オフのときは Space で 1 段階進め、その段階のセリフを読む
 // - v キーで読み上げを ON / OFF。URL に ?voice=off で読み上げなし、?voice=manual でオートなしで開く
 // 発表者の画面だけで鳴らすため、発表者ビューやエクスポートでは何もしない。
+// 再生の決まりは composables/voiceController.ts にあり、tests/final-presentation-voice.test.ts で確かめる。
 const { currentPage, clicks, next, hasNext, total, isPresenter, isPrintMode } = useNav()
 const { comments } = useLiveSlide(currentPage)
 const { current: currentStep } = useSplitPlan()
-const schedule = new AutoSchedule()
 
 const params = new URLSearchParams(location.search || location.hash.split('?')[1] || '')
 const mode = params.get('voice')
-const enabled = ref(mode !== 'off')
-const auto = ref(mode !== 'off' && mode !== 'manual')
-// オートモードで Space を押して始めたか。始める前は、ページを移動しても鳴らさない
-const started = ref(false)
-const paused = ref(false)
-// いま音声を鳴らしているか、次の予定時刻を待っているか
-let phase: 'idle' | 'playing' | 'waiting' = 'idle'
-let audio = new Audio()
-let prefetched: HTMLAudioElement | undefined
-let plannedEnd: number | undefined
-// ブラウザが操作前の再生を止めたとき、押して始めるボタンを出す
-const blocked = ref(false)
-let timer: ReturnType<typeof setTimeout> | undefined
-// 何回目の再生か。ページ移動で古い再生の結果が届いても無視する
-let attempt = 0
+// 画面の表示を、コントローラーの状態に合わせて描き直すための印
+const version = ref(0)
 
-const waitingForStart = computed(() => enabled.value && auto.value && !started.value && !isPresenter.value && !isPrintMode.value)
+const voice = new VoiceController({
+  createAudio: () => new Audio(),
+  src: (page, index) => `${import.meta.env.BASE_URL}voice/s${String(page).padStart(2, '0')}_${index}.mp3`,
+  position: () => ({
+    page: currentPage.value,
+    click: clicks.value,
+    index: comments.value.findIndex(c => c.click === clicks.value),
+    segments: comments.value.length,
+    hasNext: hasNext.value,
+    total: total.value,
+    plannedStart: currentStep.value?.start,
+    plannedEnd: currentStep.value?.cumulative,
+  }),
+  next: () => next(),
+  elapsed: getElapsed,
+  running: () => running.value,
+  toggleTimer: () => toggle(currentPage.value, clicks.value),
+  setTimeout: (fn, ms) => setTimeout(fn, ms),
+  clearTimeout: handle => clearTimeout(handle as ReturnType<typeof setTimeout>),
+  silent: () => isPresenter.value || isPrintMode.value,
+  onState: () => version.value++,
+}, { enabled: mode !== 'off', auto: mode !== 'off' && mode !== 'manual' })
 
-function src(page: number, index: number) {
-  return `${import.meta.env.BASE_URL}voice/s${String(page).padStart(2, '0')}_${index}.mp3`
-}
-
-function stop() {
-  attempt++
-  audio.pause()
-  clearTimeout(timer)
-  phase = 'idle'
-}
-
-function release(media: HTMLAudioElement) {
-  media.pause()
-  media.removeAttribute('src')
-  media.load()
-}
-
-function prefetch(page: number, index: number) {
-  if (page > total.value)
-    return
-  const url = src(page, index)
-  if (prefetched?.getAttribute('src') === url)
-    return
-  if (prefetched)
-    release(prefetched)
-  prefetched = new Audio()
-  prefetched.preload = 'auto'
-  prefetched.src = url
-  prefetched.load()
-}
-
-function play() {
-  stop()
-  if (!enabled.value || isPresenter.value || isPrintMode.value)
-    return
-  if (auto.value && (!started.value || paused.value))
-    return
-  const index = comments.value.findIndex(c => c.click === clicks.value)
-  if (index < 0)
-    return
-  const url = src(currentPage.value, index)
-  if (prefetched?.getAttribute('src') === url) {
-    audio.removeEventListener('ended', onEnded)
-    release(audio)
-    audio = prefetched
-    prefetched = undefined
-    audio.addEventListener('ended', onEnded)
+const state = computed(() => {
+  void version.value
+  return {
+    waitingForStart: voice.waitingForStart,
+    blocked: voice.enabled && voice.blocked,
+    paused: voice.enabled && voice.auto && voice.paused,
+    enabled: voice.enabled,
+    auto: voice.auto,
   }
-  else {
-    audio.src = url
-  }
-  const mine = attempt
-  const step = currentStep.value
-  plannedEnd = step?.cumulative
-  phase = 'playing'
-  audio.play().then(() => {
-    if (mine !== attempt)
-      return
-    blocked.value = false
-    if (auto.value) {
-      // 再生が許可される前の待ち時間を発表時間に含めない。
-      if (!running.value)
-        toggle(currentPage.value, clicks.value)
-      schedule.anchor(step?.start ?? 0, getElapsed())
-    }
-    if (index + 1 < comments.value.length)
-      prefetch(currentPage.value, index + 1)
-    else
-      prefetch(currentPage.value + 1, 0)
-  }).catch((e: unknown) => {
-    if (mine !== attempt || (e instanceof DOMException && e.name === 'AbortError'))
-      return
-    blocked.value = true
-    console.warn('読み上げを再生できません', audio.src, e)
-  })
-}
-
-/** 予定表と同じ絶対時刻まで待ってから、次の段階へ進む。 */
-function waitThenAdvance() {
-  const mine = attempt
-  const isLast = !hasNext.value
-  // 固定の間を毎回足すと、読み込みや終了通知の遅延が累積する。
-  // 予定表と同じ絶対時刻までの残り時間だけ待つ。遅れても音声は切らない。
-  const wait = plannedEnd == null ? 600 : schedule.remaining(plannedEnd, getElapsed())
-  phase = 'waiting'
-  timer = setTimeout(() => {
-    if (mine !== attempt || !auto.value || paused.value)
-      return
-    phase = 'idle'
-    if (isLast) {
-      auto.value = false
-      started.value = false
-      if (running.value)
-        toggle(currentPage.value, clicks.value)
-      return
-    }
-    next()
-  }, wait)
-}
-
-function onEnded() {
-  if (!auto.value || paused.value)
-    return
-  waitThenAdvance()
-}
-audio.addEventListener('ended', onEnded)
-
-watch([currentPage, clicks], ([page, click], [previousPage, previousClick]) => {
-  if (page < previousPage || (page === previousPage && click < previousClick))
-    schedule.reset()
-  play()
 })
 
-/** オートモードを今のページから始める。 */
-function start() {
-  started.value = true
-  paused.value = false
-  schedule.reset()
-  play()
-}
-
-function pause() {
-  paused.value = true
-  clearTimeout(timer)
-  if (phase === 'playing')
-    audio.pause()
-  if (running.value)
-    toggle(currentPage.value, clicks.value)
-}
-
-function resume() {
-  paused.value = false
-  if (!running.value)
-    toggle(currentPage.value, clicks.value)
-  if (phase === 'playing') {
-    const mine = attempt
-    audio.play().catch((e: unknown) => {
-      if (mine === attempt)
-        console.warn('読み上げを再開できません', audio.src, e)
-    })
-  }
-  else if (phase === 'waiting') {
-    waitThenAdvance()
-  }
-  else {
-    play()
-  }
-}
+watch([currentPage, clicks], ([page, click], [previousPage, previousClick]) => {
+  voice.moved(page < previousPage || (page === previousPage && click < previousClick))
+})
 
 function onKey(e: KeyboardEvent) {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat)
@@ -194,37 +68,18 @@ function onKey(e: KeyboardEvent) {
   const el = e.target as HTMLElement | null
   if (el?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el?.tagName ?? ''))
     return
-  if (e.key === ' ' && !e.shiftKey && enabled.value && auto.value && !isPresenter.value) {
+  if (e.key === ' ' && !e.shiftKey) {
     // オートモードの Space は、ページ送りではなく 開始 / 一時停止 / 再開
-    e.preventDefault()
-    e.stopImmediatePropagation()
-    if (!started.value)
-      start()
-    else if (paused.value)
-      resume()
-    else
-      pause()
-    return
-  }
-  if (e.key === 'v') {
-    enabled.value = !enabled.value
-    if (!enabled.value) {
-      auto.value = false
-      started.value = false
+    if (voice.space()) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
     }
-    enabled.value ? play() : stop()
+  }
+  else if (e.key === 'v') {
+    voice.toggleVoice()
   }
   else if (e.key === 'a') {
-    auto.value = !auto.value
-    paused.value = false
-    if (auto.value) {
-      enabled.value = true
-      start()
-    }
-    else {
-      started.value = false
-      stop()
-    }
+    voice.toggleAuto()
   }
 }
 onMounted(() => {
@@ -233,19 +88,15 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey, true)
-  stop()
-  audio.removeEventListener('ended', onEnded)
-  release(audio)
-  if (prefetched)
-    release(prefetched)
+  voice.dispose()
 })
 </script>
 
 <template>
-  <button v-if="waitingForStart" class="biim-voice start" @click="start">▶ スペースで再生</button>
-  <button v-else-if="enabled && blocked" class="biim-voice start" @click="play">▶ 読み上げを始める</button>
-  <button v-else-if="enabled && auto && paused" class="biim-voice start" @click="resume">⏸ 一時停止中(スペースで再開)</button>
-  <span v-else-if="enabled" class="biim-voice" :title="auto ? '読み上げ(オートモード)' : '読み上げ'">{{ auto ? '▶︎🔊' : '🔊' }}</span>
+  <button v-if="state.waitingForStart" class="biim-voice start" @click="voice.start()">▶ スペースで再生</button>
+  <button v-else-if="state.blocked" class="biim-voice start" @click="voice.play()">▶ 読み上げを始める</button>
+  <button v-else-if="state.paused" class="biim-voice start" @click="voice.resume()">⏸ 一時停止中(スペースで再開)</button>
+  <span v-else-if="state.enabled" class="biim-voice" :title="state.auto ? '読み上げ(オートモード)' : '読み上げ'">{{ state.auto ? '▶︎🔊' : '🔊' }}</span>
 </template>
 
 <style scoped>
