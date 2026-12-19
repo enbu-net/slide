@@ -204,7 +204,10 @@ test('Space pauses and resumes both the narration and the timer, mid-line and be
 
 test('without auto mode, Space is left to Slidev to step forward', () => {
   const sim = simulate()
+  // オートでは長押しの繰り返しも受け持つ(Slidev に渡ると、読み上げ中にページが送られる)
+  assert.equal(sim.voice.handlesSpace(), true)
   sim.voice.toggleAuto() // オン → オフ
+  assert.equal(sim.voice.handlesSpace(), false)
   assert.equal(sim.voice.auto, false)
   assert.equal(sim.voice.space(), false)
 })

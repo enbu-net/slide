@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useNav } from '@slidev/client'
 import { useLiveSlide } from '../composables/liveSlide'
-import { getElapsed, running, toggle } from '../composables/biimTimer'
+import { autoStartHeld, getElapsed, running, toggle } from '../composables/biimTimer'
 import { useSplitPlan } from '../composables/useSplitPlan'
 import { VoiceController } from '../composables/voiceController'
 
@@ -58,23 +58,29 @@ const state = computed(() => {
   }
 })
 
+watch(() => state.value.waitingForStart, held => { autoStartHeld.value = held }, { immediate: true })
+
 watch([currentPage, clicks], ([page, click], [previousPage, previousClick]) => {
   voice.moved(page < previousPage || (page === previousPage && click < previousClick))
 })
 
 function onKey(e: KeyboardEvent) {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat)
+  if (e.ctrlKey || e.metaKey || e.altKey)
     return
   const el = e.target as HTMLElement | null
   if (el?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el?.tagName ?? ''))
     return
   if (e.key === ' ' && !e.shiftKey) {
-    // オートモードの Space は、ページ送りではなく 開始 / 一時停止 / 再開
-    if (voice.space()) {
+    // オートモードの Space は、ページ送りではなく 開始 / 一時停止 / 再開。
+    // 長押しの繰り返しも Slidev に渡さない(渡すとページが送られ、セリフが途中で切れる)
+    if (e.repeat ? voice.handlesSpace() : voice.space()) {
       e.preventDefault()
       e.stopImmediatePropagation()
     }
+    return
   }
+  if (e.repeat)
+    return
   else if (e.key === 'v') {
     voice.toggleVoice()
   }
@@ -88,6 +94,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey, true)
+  autoStartHeld.value = false
   voice.dispose()
 })
 </script>

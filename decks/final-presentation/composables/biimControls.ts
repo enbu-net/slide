@@ -1,6 +1,6 @@
 import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { useNav } from '@slidev/client'
-import { recordSplit, reset, running, startIfIdle, toggle } from './biimTimer'
+import { autoStartHeld, recordSplit, reset, running, startIfIdle, toggle } from './biimTimer'
 
 // Slidev の「次へ」のキー(右、下、PageDown、Space)
 const isNextKey = (e: KeyboardEvent) =>
@@ -23,7 +23,7 @@ export function useBiimControls() {
     interacted = true
   }
   const autoStart = (no: number, click: number) => {
-    if (interacted)
+    if (interacted && !autoStartHeld.value)
       startIfIdle(no, click)
   }
 

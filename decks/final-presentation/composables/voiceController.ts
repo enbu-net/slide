@@ -228,8 +228,13 @@ export class VoiceController {
   }
 
   /** オートモードの Space: 開始 → 一時停止 → 再開。オートでなければ false(ページ送りに任せる) */
+  /** Space をこのコントローラーが受け持つか(オートモードのとき) */
+  handlesSpace() {
+    return this.enabled && this.auto && !this.deps.silent()
+  }
+
   space() {
-    if (!this.enabled || !this.auto || this.deps.silent())
+    if (!this.handlesSpace())
       return false
     if (!this.started)
       this.start()

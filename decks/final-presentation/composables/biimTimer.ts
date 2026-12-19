@@ -4,6 +4,11 @@ import { reactive, ref } from 'vue'
 // 外枠(global-top)は 1 つだけなので、状態はモジュールで共有する。
 export const elapsed = ref(0) // ms
 export const running = ref(false)
+/**
+ * オートの読み上げが Space を待っている間は true。
+ * そのあいだの矢印キーでの下見で、タイマーが勝手に動き出さないようにする(開始は音声の再生と同時)
+ */
+export const autoStartHeld = ref(false)
 /** "ページ番号:クリック番号" -> 終えた瞬間のタイマー値(ms) */
 export const splits = reactive<Record<string, number>>({})
 export const splitKey = (page: number, click: number) => `${page}:${click}`

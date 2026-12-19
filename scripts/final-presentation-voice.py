@@ -17,6 +17,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -74,6 +75,8 @@ def segment_clicks(part):
 
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(CACHE, exist_ok=True)
+# mp3 はいったん作業用のフォルダに作る。--measure や尺の検証で止まったときは、発表用の音声を変えない
+STAGE = tempfile.mkdtemp(dir=CACHE, prefix='stage-')
 jobs = []
 for i, part in enumerate(parts):
     for j, seg in enumerate(segments(part)):
@@ -106,7 +109,7 @@ def synth(job):
             f.write(data)
         os.replace(tmp, wav)
         print('synth', name, flush=True)
-    mp3 = os.path.join(OUT, name + '.mp3')
+    mp3 = os.path.join(STAGE, name + '.mp3')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-ac', '1', '-ar', '24000',
                     '-codec:a', 'libmp3lame', '-b:a', '48k', mp3], check=True)
     # 再生される長さは mp3 のもの(エンコーダーの前後の無音を含む)で測る
@@ -116,14 +119,18 @@ def synth(job):
     return name, max(float(probe.stdout), w.getnframes() / w.getframerate())
 
 
-with ThreadPoolExecutor(max(2, len(urls) * 2)) as ex:
-    durations = dict(ex.map(synth, jobs))
+try:
+    with ThreadPoolExecutor(max(2, len(urls) * 2)) as ex:
+        durations = dict(ex.map(synth, jobs))
+except BaseException:
+    shutil.rmtree(STAGE, ignore_errors=True)
+    raise
 
-# 使われなくなった音声を消す
-names = {name for name, _ in jobs}
-for f in os.listdir(OUT):
-    if f.endswith('.mp3') and f[:-4] not in names:
-        os.remove(os.path.join(OUT, f))
+
+def give_up(message):
+    shutil.rmtree(STAGE, ignore_errors=True)
+    raise SystemExit(message)
+
 
 needs = []
 for i, part in enumerate(parts):
@@ -136,11 +143,11 @@ if args.measure:
     for i, part in enumerate(parts):
         title = re.search(r'^title: (.*)$', part, re.M).group(1) if i else '表紙'
         print(f'{i + 1:2d} {needs[i]:6.1f} {title}')
-    raise SystemExit(0)
+    give_up(0)
 if slack < 0:
-    raise SystemExit(f'{-slack} 秒オーバー。台本を短くしてください')
+    give_up(f'{-slack} 秒オーバー。台本を短くしてください')
 if slack > MAX_PAD * len(parts):
-    raise SystemExit(f'{slack} 秒余ります。台本を足してください')
+    give_up(f'{slack} 秒余ります。台本を足してください')
 # 余りは、セリフの長いスライドから順に 1 秒ずつ配る(沈黙が 1 か所に固まらないように)
 order = sorted(range(len(parts)), key=lambda i: -needs[i])
 k = 0
@@ -153,7 +160,7 @@ out = []
 for i, (part, est) in enumerate(zip(parts, ests)):
     new, n = re.subn(r'^est: .*$', f'est: {est // 60}:{est % 60:02d}', part, count=1, flags=re.M)
     if n != 1:
-        raise SystemExit('est のないスライドがあります: ' + part.split('\n', 3)[1])
+        give_up('est のないスライドがあります: ' + part.split('\n', 3)[1])
     clicks = segment_clicks(part)
     weights = [0.0] * (max(clicks, default=0) + 1)
     for j, click in enumerate(clicks):
@@ -179,6 +186,14 @@ try:
 finally:
     if os.path.exists(tmp):
         os.remove(tmp)
+# 検証がすべて通ったので、音声を発表用のフォルダに入れ替え、使われなくなった音声を消す
+names = {name for name, _ in jobs}
+for name in names:
+    os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
+shutil.rmtree(STAGE, ignore_errors=True)
+for f in os.listdir(OUT):
+    if f.endswith('.mp3') and f[:-4] not in names:
+        os.remove(os.path.join(OUT, f))
 # テスト(tests/final-presentation-timing.test.ts)が、各段階の枠に音声が収まるかを確かめるのに使う
 with open(os.path.join(DECK, 'voice-durations.json'), 'w', encoding='utf-8') as f:
     json.dump({'gap': GAP, 'total': args.total, 'durations': {k: round(v, 3) for k, v in sorted(durations.items())}}, f, indent=1)
