@@ -180,26 +180,54 @@ for i, (part, est) in enumerate(zip(parts, ests)):
     new = re.sub(r'^clickEst: .*\n?', '', new, flags=re.M)
     new = re.sub(r'^(est: .*)$', lambda m: m[0] + '\nclickEst: ' + json.dumps(ends), new, count=1, flags=re.M)
     out.append(new)
-# 検証がすべて通ったので、音声を発表用のフォルダに入れ替え、使われなくなった音声を消す
-names = {name for name, _ in jobs}
-for name in names:
-    os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
-shutil.rmtree(STAGE, ignore_errors=True)
-for f in os.listdir(OUT):
-    if f.endswith('.mp3') and f[:-4] not in names:
-        os.remove(os.path.join(OUT, f))
-# 途中で失敗しても slides.md を壊さないよう、同じフォルダの一時ファイルに書いてから置き換える
-fd, tmp = tempfile.mkstemp(dir=DECK, prefix='.slides-', suffix='.md')
-try:
+# 検証がすべて通った。書き出すもの(slides.md・計測 JSON)を先に一時ファイルとして書き切り、
+# それから音声・slides.md・JSON を入れ替える。入れ替えの途中で失敗したら、元の一式に戻す。
+DURATIONS = os.path.join(DECK, 'voice-durations.json')
+
+
+def write_temp(prefix, suffix, text, like):
+    fd, path = tempfile.mkstemp(dir=DECK, prefix=prefix, suffix=suffix)
+    atexit.register(lambda: os.path.exists(path) and os.remove(path))
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(out))
-    os.chmod(tmp, os.stat(SLIDES).st_mode)
-    os.replace(tmp, SLIDES)
-finally:
-    if os.path.exists(tmp):
-        os.remove(tmp)
+        f.write(text)
+    if os.path.exists(like):
+        os.chmod(path, os.stat(like).st_mode)
+    return path
+
+
+slides_tmp = write_temp('.slides-', '.md', '\n'.join(out), SLIDES)
 # テスト(tests/final-presentation-timing.test.ts)が、各段階の枠に音声が収まるかを確かめるのに使う
-with open(os.path.join(DECK, 'voice-durations.json'), 'w', encoding='utf-8') as f:
-    json.dump({'gap': GAP, 'total': args.total, 'durations': {k: round(v, 3) for k, v in sorted(durations.items())}}, f, indent=1)
-    f.write('\n')
+durations_tmp = write_temp('.voice-durations-', '.json', json.dumps(
+    {'gap': GAP, 'total': args.total, 'durations': {k: round(v, 3) for k, v in sorted(durations.items())}},
+    indent=1) + '\n', DURATIONS)
+
+names = {name for name, _ in jobs}
+# 今の一式(音声・slides.md・JSON)を、同じ場所の退避用フォルダへ移しておく
+BACKUP = tempfile.mkdtemp(dir=DECK, prefix='.voice-old-')
+atexit.register(shutil.rmtree, BACKUP, ignore_errors=True)
+old = [f for f in os.listdir(OUT) if f.endswith('.mp3')]
+placed = []
+try:
+    for f in old:
+        os.replace(os.path.join(OUT, f), os.path.join(BACKUP, f))
+    for name in names:
+        os.replace(os.path.join(STAGE, name + '.mp3'), os.path.join(OUT, name + '.mp3'))
+        placed.append(name + '.mp3')
+    shutil.copy2(SLIDES, os.path.join(BACKUP, 'slides.md'))
+    os.replace(slides_tmp, SLIDES)
+    if os.path.exists(DURATIONS):
+        shutil.copy2(DURATIONS, os.path.join(BACKUP, 'voice-durations.json'))
+    os.replace(durations_tmp, DURATIONS)
+except BaseException:
+    # 途中まで入れ替えたものを戻す(元の音声・slides.md・JSON)
+    for f in placed:
+        if os.path.exists(os.path.join(OUT, f)):
+            os.remove(os.path.join(OUT, f))
+    for f in old:
+        if os.path.exists(os.path.join(BACKUP, f)):
+            os.replace(os.path.join(BACKUP, f), os.path.join(OUT, f))
+    for kept, target in (('slides.md', SLIDES), ('voice-durations.json', DURATIONS)):
+        if os.path.exists(os.path.join(BACKUP, kept)):
+            os.replace(os.path.join(BACKUP, kept), target)
+    raise
 print(f'合計 {sum(ests)} 秒')
