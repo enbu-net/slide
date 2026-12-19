@@ -9,6 +9,7 @@
     "dev": "slidev decks/intro/slides.md --open",
     "dev:intro": "slidev decks/intro/slides.md --open",
     "dev:sechack": "slidev decks/sechack/slides.md --open",
+    "dev:final": "slidev decks/final-presentation/slides.md --open",
     "dev:workflow": "slidev decks/workflow/slides.md --open",
     "export": "slidev export"
   },
