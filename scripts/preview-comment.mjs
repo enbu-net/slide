@@ -2,7 +2,8 @@
 //
 //   GH_TOKEN=... GITHUB_REPOSITORY=enbu-net/slide PAGES_URL=... PREVIEWS="$(cat previews.json)" node scripts/preview-comment.mjs
 //
-// PREVIEWS は collect-previews.mjs が PREVIEWS_JSON に書いた結果(JSON の文字列)。公開できた PR だけにコメントする。
+// PREVIEWS は collect-previews.mjs が PREVIEWS_JSON に書いた結果(JSON の文字列)。公開できた PR にコメントし、
+// 公開できなかった PR は、前に出したコメントがあれば URL を外して書き換える。
 // コメントは PR ごとに 1 件で、2 回目からは同じコメントを書き換える(書き換えでは通知が飛ばない)。
 // PR のコードは実行しない。デッキ名はプレビューの成果物のフォルダ名なので、安全な文字だけを通す。
 import { spawnSync } from 'node:child_process'
@@ -14,10 +15,20 @@ const BOT = 'github-actions[bot]'
 /** URL やマークダウンに入れてよいデッキ名か */
 export const isDeckName = name => /^[A-Za-z0-9_-]+$/.test(name)
 
+/** pulls/<番号>/files の結果からパスを出す。デッキ間の移動は名前の変更になるので、移動元も数える */
+export const changedPaths = files => files.flatMap(f => f.previous_filename ? [f.filename, f.previous_filename] : [f.filename])
+
 /** PR で変更したファイルから、変更したデッキの名前を出す */
 export function changedDecks(files, decks) {
   const touched = new Set(files.map(f => f.match(/^decks\/([^/]+)\//)?.[1]).filter(Boolean))
   return decks.filter(name => touched.has(name))
+}
+
+/** プレビューが公開されていないときのコメントの本文(前に出した URL が 404 にならないように書き換える) */
+export function unavailableBody({ site, sha }) {
+  return `${[MARKER, '### スライドのプレビュー', '',
+    `\`${sha.slice(0, 7)}\` のプレビューはまだ公開されていない(ビルド中か、ビルドに失敗した)。ビルドが通って公開が終わると、このコメントに URL が出る。`, '',
+    `PR のプレビューの一覧: ${site}/pr/`].join('\n')}\n`
 }
 
 /** コメントの本文 */
@@ -57,13 +68,23 @@ function main() {
 
   const previews = JSON.parse(process.env.PREVIEWS)
   let failed = 0
-  for (const pr of previews.filter(p => p.state === 'ok')) {
+  for (const pr of previews) {
     try {
-      const decks = (pr.decks ?? []).filter(isDeckName)
-      const files = all(`repos/${repo}/pulls/${pr.number}/files`).map(f => f.filename)
-      const body = commentBody({ site, number: pr.number, sha: pr.sha, decks, changed: changedDecks(files, decks) })
       const mine = all(`repos/${repo}/issues/${pr.number}/comments`)
         .find(c => c.user?.login === BOT && c.body?.startsWith(MARKER))
+      let body
+      if (pr.state === 'ok') {
+        const decks = (pr.decks ?? []).filter(isDeckName)
+        const files = changedPaths(all(`repos/${repo}/pulls/${pr.number}/files`))
+        body = commentBody({ site, number: pr.number, sha: pr.sha, decks, changed: changedDecks(files, decks) })
+      }
+      else if (mine) {
+        // 公開をやり直すとプレビューは消えるので、前の URL を残さない
+        body = unavailableBody({ site, sha: pr.sha })
+      }
+      else {
+        continue // まだ一度も公開していない PR には何も書かない
+      }
       if (mine?.body === body) {
         console.log(`PR #${pr.number}: 変更なし`)
         continue

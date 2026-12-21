@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { changedDecks, commentBody, isDeckName, MARKER } from '../scripts/preview-comment.mjs'
+import { changedDecks, changedPaths, commentBody, isDeckName, MARKER, unavailableBody } from '../scripts/preview-comment.mjs'
 
 const site = 'https://enbu-net.github.io/slide'
 
@@ -29,4 +29,16 @@ test('comment without changed decks lists every deck once', () => {
   const body = commentBody({ site, number: 3, sha: 'abcdef0123', decks: ['intro', 'sechack'], changed: [] })
   assert.ok(!body.includes('この PR で変更したデッキ'))
   assert.equal(body.match(/^- \[/gm)?.length, 2)
+})
+
+test('a file moved between decks counts for both decks', () => {
+  const files = changedPaths([{ filename: 'decks/intro/a.vue', previous_filename: 'decks/sechack/a.vue' }, { filename: 'README.md' }])
+  assert.deepEqual(changedDecks(files, ['intro', 'sechack', 'workflow']), ['intro', 'sechack'])
+})
+
+test('an unpublished preview drops the old URLs', () => {
+  const body = unavailableBody({ site, sha: 'abcdef0123' })
+  assert.ok(body.startsWith(`${MARKER}\n`))
+  assert.ok(!body.includes('/pr/8'))
+  assert.ok(body.includes('`abcdef0`'))
 })
