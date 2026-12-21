@@ -55,9 +55,14 @@ def note_lines(part):
     return [line.strip() for line in note.split('\n') if line.strip()]
 
 
+def spoken(line):
+    """読み上げる文。{表示|読み} と書いた所は「読み」で読む(字幕は liveSlide.ts の shownText が「表示」を出す)。"""
+    return re.sub(r'\{([^{}|]+)\|([^{}]+)\}', r'\2', line)
+
+
 def segments(part):
     """ノートのセリフ。composables/liveSlide.ts の parseComments と同じく、空でない 1 行が 1 セリフ。"""
-    return [re.sub(r'^\[click(?::\d+|\+\d+)?\]\s*', '', line) for line in note_lines(part)]
+    return [spoken(re.sub(r'^\[click(?::\d+|\+\d+)?\]\s*', '', line)) for line in note_lines(part)]
 
 
 def segment_clicks(part):

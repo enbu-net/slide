@@ -8,7 +8,7 @@ import { VoiceController } from '../composables/voiceController'
 
 // あかねボイスの読み上げ(public/voice/sNN_J.mp3、NN = ページ、J = そのページの何個目のセリフか)。
 // final-presentation では、開いた時点で読み上げとオートモードが ON。
-// - Space(または右下のボタン)で再生を始める。予定表と同じ累計時刻で最後まで自動で進み、15:00 で止まる
+// - Space で再生を始める(再生中・一時停止中の表示は出さない)。予定表と同じ累計時刻で最後まで自動で進み、15:00 で止まる
 // - 再生中の Space は一時停止、もう一度押すと再開。タイマーも一緒に止まる
 // - 矢印キーでの移動は今まで通り。移動先のセリフから読み上げる
 // - a キーでオートモードを切り替える。オフのときは Space で 1 段階進め、その段階のセリフを読む
@@ -100,10 +100,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <button v-if="state.waitingForStart" class="biim-voice start" @click="voice.start()">▶ スペースで再生</button>
-  <button v-else-if="state.paused" class="biim-voice start" @click="voice.resume()">⏸ 一時停止中(スペースで再開)</button>
-  <button v-else-if="state.blocked" class="biim-voice start" @click="voice.play()">▶ 読み上げを始める</button>
-  <span v-else-if="state.enabled" class="biim-voice" :title="state.auto ? '読み上げ(オートモード)' : '読み上げ'">{{ state.auto ? '▶︎🔊' : '🔊' }}</span>
+  <!-- 再生・一時停止の表示は出さない。ブラウザーが音声の再生を止めたときだけ、再開のボタンを出す -->
+  <button v-if="state.blocked" class="biim-voice start" @click="voice.play()">▶ 読み上げを始める</button>
 </template>
 
 <style scoped>

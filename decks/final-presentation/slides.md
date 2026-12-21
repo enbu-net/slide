@@ -1,14 +1,14 @@
 ---
 theme: seriph
-title: enbu あらゆる機密を、簡単・便利・安全にやり取りする
+title: enbu：機密情報を、安全に、手間なく共有する
 genre: Any% 15:00
 colorSchema: light
 defaults:
   layout: biim
 fonts:
   mono: JetBrains Mono
-est: 0:17
-clickEst: [8.254, 17]
+est: 0:15
+clickEst: [7.176, 15]
 section: 0
 ---
 
@@ -16,8 +16,7 @@ section: 0
   <img src="./images/enbu.png" class="w-36 dance" alt="enbu">
   <div>
     <div class="text-6xl font-bold tracking-wide">enbu</div>
-    <div class="text-2xl font-bold mt-4 leading-snug">あらゆる機密を、<br>簡単・便利・安全にやり取りする</div>
-    <div class="text-xl mt-6 leading-relaxed">人が頑張らなくても、<br>漏れない・消えない・すり替わらない</div>
+    <div class="text-2xl font-bold mt-4 leading-snug">機密情報を、<br>安全に、手間なく共有する</div>
   </div>
 </div>
 
@@ -36,14 +35,13 @@ section: 0
 </style>
 
 <!--
-enbu。あらゆる機密を、簡単に、便利に、安全にやり取りするためのツールです
-人が頑張らなくても、漏れない、消えない、すり替わらない。そんな共有を目指して作りました
+enbuは、機密情報を、安全に、手間をかけずに共有するためのツールです。
+今日は、機密情報の共有で起きている困りごとと、enbuでの解決のしかたをお話しします。
 -->
-
 ---
-title: §1 困りごと
-est: 0:04
-clickEst: [4]
+title: §1：機密情報はどこにでもある
+est: 0:05
+clickEst: [5]
 section: 1
 sectionDivider: true
 ---
@@ -51,136 +49,123 @@ sectionDivider: true
 <EnbuSection :n="1" />
 
 <!--
-まず、困りごとの話です
+まず、機密情報の話から始めます。
 -->
 
 ---
-title: 機密は身の回りにたくさん
-est: 0:17
-clickEst: [11.173, 17]
+title: 身の回りの機密情報
+est: 0:32
+clickEst: [4.995, 9.695, 16.649, 22.256, 26.858, 32]
 section: 1
 ---
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">機密は、<span class="hl" :class="{ on: $clicks >= 1 }">開発者だけのものじゃない</span></div>
+<div class="lead">知られたら困る情報は、<span class="hl" :class="{ on: $clicks >= 4 }">誰の身の回りにもある</span></div>
 
-<div class="grid grid-cols-3 gap-4">
-  <div class="card"><div class="big-emoji">🔑</div><div class="font-bold mt-1">API キー・.env</div></div>
-  <div class="card"><div class="big-emoji">📜</div><div class="font-bold mt-1">サーバーの証明書</div></div>
-  <div class="card"><div class="big-emoji">⚙️</div><div class="font-bold mt-1">設定ファイル</div></div>
-  <div class="card"><div class="big-emoji">👥</div><div class="font-bold mt-1">共有アカウント</div></div>
-  <div class="card"><div class="big-emoji">📶</div><div class="font-bold mt-1">Wi-Fi のパスワード</div></div>
-  <div class="card"><div class="big-emoji">📄</div><div class="font-bold mt-1">契約書・名簿</div></div>
+<div class="grid grid-cols-4 gap-4">
+  <div class="card"><div class="big-emoji">📶</div><div class="font-bold mt-1">家のWi-Fiの<br>パスワード</div></div>
+  <div class="card"><div class="big-emoji">📺</div><div class="font-bold mt-1">動画サービスの<br>アカウント</div></div>
+  <div class="card"><div class="big-emoji">🏭</div><div class="font-bold mt-1">会社の<br>営業秘密</div></div>
+  <div class="card"><div class="big-emoji">📇</div><div class="font-bold mt-1">取引先の<br>名簿</div></div>
 </div>
 
-<div v-click="1" class="benefit">どれも「関係ない人には見せない。でも仲間とは共有する」</div>
+<div v-click="4" class="benefit">関係のない人には見せない。でも、家族や同僚とは共有する</div>
 
 </EnbuStage>
 
 <!--
-API キーや .env、証明書。サークルの共有アカウントや、会社の契約書も、知られたら困る機密です
-[click:1] そしてどれも、限られた仲間とは共有しなければいけません
+知られたら困る情報を、機密情報と呼びます。
+機密情報は、身の回りにもたくさんあります。
+たとえば、家のWi-Fiのパスワードや、家族で使う動画サービスのアカウントです。
+会社なら、営業秘密や、取引先の名簿もそうです。
+[click:4] どれも、関係のない人には見せたくありません。
+でも、家族や同僚とは共有する必要があります。
 -->
-
 ---
-title: 結局チャットに貼っている
-est: 0:29
-clickEst: [6.112, 20.817, 29]
+title: どうやって共有しているか
+est: 0:51
+clickEst: [6.27, 15.637, 20.915, 28.052, 35.784, 43.442, 51]
 section: 1
 ---
 
-<EnbuStage :zoom="1.05">
+<EnbuStage :zoom="1.1">
 
-<div class="lead">でも結局、<span class="hl" :class="{ on: $clicks >= 1 }">チャットに貼っている</span></div>
+<div class="lead">共有のしかたは、<span class="hl" :class="{ on: $clicks >= 2 }">人まかせ</span></div>
+
+<div class="flex items-stretch justify-center gap-5">
+  <div v-click="1" class="stat" style="width: 17rem">
+    <div class="num">13%</div>
+    <div>パスワード管理ツールで共有している人の割合</div>
+    <div class="src">Bitwarden、6か国2,300人超の調査（2025年）。若い世代はメッセージで25%、スクリーンショットで19%</div>
+  </div>
+  <div v-click="2" class="stat" style="width: 17rem">
+    <div class="num">35.5%</div>
+    <div>過去5年に、営業秘密の漏えい（疑いを含む）を認識した企業の割合</div>
+    <div class="src">IPA「企業における営業秘密管理に関する実態調査2024」</div>
+  </div>
+</div>
+
+<div v-click="2" class="benefit" style="border-color: #b91c1c; background: #fef2f2; color: #991b1b">漏えいの経路の上位：外部からの攻撃36.6%、社内のルールが守られていない32.6%</div>
+
+</EnbuStage>
+
+<!--
+では、こうした情報を、みなさんはどうやって共有しているでしょうか。
+[click:1] Bitwardenの2025年の調査では、パスワード管理ツールで共有している人は、13%だけでした。
+[click:2] 会社でも、共有のしかたは人まかせになりがちです。
+IPAは2024年に、企業の営業秘密の管理を調べました。
+過去5年に、漏えいやその疑いを認識した企業は、35.5%でした。
+漏えいの経路で最も多いのは、外部からの攻撃で、36.6%です。
+次に多いのは、社内のルールが守られていないことで、32.6%です。
+-->
+---
+title: 開発の現場の機密情報
+est: 0:45
+clickEst: [7.726, 16.229, 23.027, 30.025, 39.281, 45]
+section: 1
+---
+
+<EnbuStage :zoom="1.1">
+
+<div class="lead">開発では、機密情報を<span class="hl" :class="{ on: $clicks >= 3 }">設定ファイルにまとめる</span></div>
 
 <div class="flex items-center justify-center gap-6">
-  <div class="chat" style="width: 21rem">
-    <div class="chat-head"># dev</div>
-    <div class="msg"><b>Alice</b>本番のキーです<code>API_KEY=sk-live-9x2fQ7</code></div>
-    <div class="msg"><b>Bob</b>ありがとうございます！</div>
+  <div class="flex flex-col gap-2" style="width: 15rem">
+    <div class="card text-left">🔑 APIキー<div class="text-base">外部のサービスを使うためのパスワード</div></div>
+    <div class="card text-left">🗄️ データベースのパスワード</div>
+    <div class="card text-left">📜 サーバーの証明書の鍵</div>
   </div>
-  <div v-click="1" class="stat">
-    <div class="num">2,865 万件</div>
-    <div>2025 年に公開 GitHub で見つかった機密(前年比 +34%)</div>
+  <div v-click="3">
+    <AppWindow title=".env" icon="📄" width="22rem">
+      <div class="env"><span class="k">DATABASE_URL</span>=postgres://app:<b>p4ss…</b>@db</div>
+      <div class="env"><span class="k">STRIPE_KEY</span>=<b>sk_live_9x2f…</b></div>
+      <div class="env"><span class="k">MAIL_API_KEY</span>=<b>mk_7Qa1…</b></div>
+    </AppWindow>
+    <div class="text-base text-center mt-2">1行が1つの変数。アプリを動かすには、チームの全員がこのファイルを持つ</div>
   </div>
-  <div v-click="2" class="stat">
-    <div class="num">約 3 割</div>
-    <div>漏えい事案のうち、Slack などコードの外で起きたもの</div>
-  </div>
-</div>
-
-<div class="src">出典: GitGuardian「The State of Secrets Sprawl 2026」(2026 年 3 月)</div>
-
-</EnbuStage>
-
-<!--
-でも実際は、チャットやメールに貼って渡すことがほとんどです
-[click:1] 2025 年だけで、公開された GitHub から 2,865 万件の機密が見つかりました。前の年より 34 % 増えています
-[click:2] しかも漏えい事案の約 3 割は、Slack など、コードの外で起きています
--->
-
----
-title: 漏れた鍵は何年も使える
-est: 0:17
-clickEst: [9.742, 17]
-section: 1
----
-
-<EnbuStage :zoom="1.2">
-
-<div class="lead">漏れた鍵は、<span class="hl" :class="{ on: $clicks >= 1 }">回収できない</span></div>
-
-<div class="flex items-center justify-center gap-8">
-  <div class="stat" style="width: 17rem">
-    <div class="num">64 %</div>
-    <div>2022 年に漏れた鍵のうち、2026 年 1 月にも<b>まだ使えた</b>割合</div>
-  </div>
-  <div v-click="1" class="text-center">
-    <div class="big-emoji">📋➡️😈</div>
-    <div class="text-lg font-bold mt-2">コピーは消せない</div>
-    <div class="text-base">最初から安全に渡すしかない</div>
-  </div>
-</div>
-
-<div class="src">出典: GitGuardian「The State of Secrets Sprawl 2026」</div>
-
-</EnbuStage>
-
-<!--
-しかも、2022 年に漏れた鍵の 6 割以上が、4 年後の今年も、まだ使える状態でした
-[click:1] 一度コピーされたものは回収できません。最初から安全に渡すしかないんです
--->
-
----
-title: 安全・手軽・低価格がそろわない
-est: 0:26
-clickEst: [9.139, 16.608, 26]
-section: 1
----
-
-<EnbuStage :zoom="1.05">
-
-<div class="lead">今のやり方は、<span class="hl" :class="{ on: $clicks >= 2 }">どれか 1 つを諦めている</span></div>
-
-<div class="grid grid-cols-3 gap-4">
-  <div class="card text-left"><div class="font-bold text-xl mb-2">💬 チャットに貼る</div><div><span class="ok-mark">○ 手軽・無料</span></div><div><span class="ng-mark">✗ 平文が残り続ける</span></div></div>
-  <div v-click="1" class="card text-left"><div class="font-bold text-xl mb-2">🧰 暗号化ツール</div><div class="text-base">SOPS、git-crypt など</div><div><span class="ok-mark">○ 安全・無料</span></div><div><span class="ng-mark">✗ 鍵とメンバーを手作業で管理</span></div></div>
-  <div v-click="2" class="card text-left"><div class="font-bold text-xl mb-2">☁️ 専用サービス</div><div class="text-base">1Password、Doppler など</div><div><span class="ok-mark">○ 安全・手軽</span></div><div><span class="ng-mark">✗ 人数分の料金。ベンダーのサーバーに預ける</span></div></div>
 </div>
 
 </EnbuStage>
 
-<!--
-今の選択肢は、どれも何かを諦めています。チャットは手軽ですが、平文が残り続けます
-[click:1] 暗号化ツールは安全ですが、鍵やメンバーの管理を、人が手作業で行います
-[click:2] 専用サービスは便利ですが、人数分の料金がかかり、機密をベンダーのサーバーに預けることになります
--->
+<style>
+.env { font-family: var(--slidev-code-font-family, monospace); font-size: 1rem; white-space: nowrap; }
+.env .k { color: #1d4ed8; }
+.env b { color: #b91c1c; }
+</style>
 
+<!--
+なかでもソフトウェア開発の現場では、多くの人と機密情報を共有します。
+開発では、APIキーや、データベースのパスワード、サーバーの証明書の鍵を扱います。
+APIキーは、外部のサービスを使うための、パスワードのようなものです。
+[click:3] これらは、.envと呼ばれる設定ファイルにまとめて書くことがよくあります。
+.envには、名前と値の組が1行ずつ並びます。この1行を、変数と呼びます。
+チームの全員が、このファイルを持っている必要があります。
+-->
 ---
-title: §2 enbu とは
-est: 0:04
-clickEst: [4]
+title: §2：今の共有のしかた
+est: 0:08
+clickEst: [8]
 section: 2
 sectionDivider: true
 ---
@@ -188,62 +173,336 @@ sectionDivider: true
 <EnbuSection :n="2" />
 
 <!--
-そこで作ったのが、enbu です
+次に、開発の現場での.envの共有のしかたを、5つの場面で見ていきます。
 -->
-
 ---
-title: enbu を一言で
-est: 0:16
-clickEst: [5.341, 16]
+title: 場面1：チャットに貼る
+est: 0:42
+clickEst: [10.794, 15.377, 23.492, 29.753, 37.216, 42]
 section: 2
+---
+
+<EnbuStage :zoom="1.05">
+
+<div class="lead">場面1：チャットに貼る</div>
+
+<div class="flex items-center justify-center gap-5">
+  <div class="chat" style="width: 21rem">
+    <div class="chat-head"># dev-team</div>
+    <div class="msg"><b>先輩</b>新しい.envです。これで動くはず<code>STRIPE_KEY=sk_live_9x2f…</code></div>
+    <div class="msg"><b>新人</b>ありがとうございます！</div>
+  </div>
+  <div class="flex flex-col gap-3" style="width: 17rem">
+    <div v-click="1" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>すぐ送れて、追加の費用がない</div></div>
+    <div v-click="2" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>有料プランは、標準の設定でメッセージを残し続ける</div><div class="text-base">残っている限り、不正にログインされたら読まれる。2024年、盗まれたログイン情報でディズニーのSlackに入られ、約1.1TBが持ち出された</div></div>
+  </div>
+</div>
+
+<div class="src">画面はイメージ。出典：Slackヘルプセンター「メッセージとファイルの保存期間」、米国司法省の発表（2025年5月1日）</div>
+
+</EnbuStage>
+
+<!--
+1つめは、チャットに貼る方法です。新しく入った人に、先輩がSlackで.envの中身を送ります。
+[click:1] すぐに送れて、追加の費用もかかりません。
+[click:2] ただし、Slackの有料プランは、標準の設定では、メッセージを消さずに残し続けます。
+残っている限り、あとから不正にログインされたときに読まれてしまいます。
+2024年には、盗まれたログイン情報で、ディズニーのSlackに入られました。
+約1.1TBのデータが持ち出されています。
+-->
+---
+title: 場面2：Gitに入れる
+est: 0:46
+clickEst: [7.315, 14.085, 18.598, 25.74, 37.544, 46]
+section: 2
+---
+
+<EnbuStage :zoom="1.05">
+
+<div class="lead">場面2：ソースコードと一緒にGitに入れる</div>
+
+<div class="flex items-center justify-center gap-5">
+  <AppWindow title="Add config" icon="🐙" width="19rem">
+    <div class="diff add">+ .env</div>
+    <div class="diff add">+ STRIPE_KEY=sk_live_9x2f…</div>
+    <div class="diff add">+ MAIL_API_KEY=mk_7Qa1…</div>
+  </AppWindow>
+  <div class="flex flex-col gap-3">
+    <div v-click="3" class="stat" style="width: 18rem">
+      <div class="num">2,865万件</div>
+      <div>2025年に、GitHubの公開コードで新しく見つかった機密情報（前年比34%増）</div>
+      <div class="src">GitGuardian「The State of Secrets Sprawl 2026」</div>
+    </div>
+    <div v-click="5" class="stat" style="width: 18rem">
+      <div class="num">約5年間</div>
+      <div>トヨタのサービスのアクセスキーが、GitHubで誰でも見られる状態だった。約30万件のメールアドレスなどが漏れた可能性</div>
+      <div class="src">トヨタ自動車の発表（2022年10月7日）</div>
+    </div>
+  </div>
+</div>
+
+</EnbuStage>
+
+<style>
+.diff { font-family: var(--slidev-code-font-family, monospace); font-size: 1rem; white-space: nowrap; }
+.diff.add { color: #166534; background: #f0fdf4; }
+</style>
+
+<!--
+2つめは、ソースコードと一緒に、.envをGitに入れて共有する方法です。
+Gitは、ソースコードの変更を記録して、チームで共有する仕組みです。
+GitHubは、その代表的な置き場所です。
+[click:3] セキュリティ企業のGitGuardianが、GitHubで公開されているコードを調べました。
+2025年に新しく見つかった機密情報は、2,865万件でした。前の年より34%多い数です。
+[click:5] 日本でも、トヨタのサービスのアクセスキーが、GitHubで約5年間、誰でも見られる状態でした。
+-->
+---
+title: 漏れたあとも使える
+est: 0:36
+clickEst: [6.742, 17.348, 27.215, 30.906, 36]
+section: 2
+---
+
+<EnbuStage :zoom="1.15">
+
+<div class="lead">漏れた機密情報の多くは、<span class="hl" :class="{ on: $clicks >= 1 }">漏れたあとも使える</span></div>
+
+<div class="flex items-stretch justify-center gap-5">
+  <div v-click="1" class="stat" style="width: 17rem">
+    <div class="num">64%</div>
+    <div>2022年に使えると確かめられた機密情報のうち、2026年1月にもまだ使えたもの</div>
+    <div class="src">GitGuardian「The State of Secrets Sprawl 2026」</div>
+  </div>
+  <div v-click="2" class="stat" style="width: 17rem">
+    <div class="num">22%</div>
+    <div>不正侵入のきっかけで最も多い「ログイン情報などの悪用」の割合</div>
+    <div class="src">Verizon「2025 Data Breach Investigations Report」</div>
+  </div>
+</div>
+
+</EnbuStage>
+
+<!--
+問題は、漏れた機密情報の多くが、漏れたあとも使えるということです。
+[click:1] 2022年に使えると確かめられた機密情報のうち、64%は、2026年1月にもまだ使えました。
+[click:2] Verizonの2025年の報告によると、不正侵入のきっかけで最も多いのは、ログイン情報などの悪用です。
+その割合は22%です。
+漏れた機密情報は、侵入の入口になりえます。
+-->
+---
+title: 場面3：暗号化してGitに置く
+est: 0:32
+clickEst: [5.49, 11.076, 15.338, 19.937, 27.16, 32]
+section: 2
+---
+
+<EnbuStage :zoom="1.05">
+
+<div class="lead">場面3：暗号化してからGitに置く</div>
+
+<div class="flex items-center justify-center gap-5">
+  <div class="term" style="width: 21rem">
+    <div><span class="ps">$</span> sops --encrypt .env &gt; .env.enc</div>
+    <div><span class="ps">$</span> git add .env.enc</div>
+    <div class="cm"># 新しい人を設定に足して</div>
+    <div class="cm"># ファイルを暗号化し直す</div>
+    <div><span class="ps">$</span> sops updatekeys .env.enc</div>
+  </div>
+  <div class="flex flex-col gap-3" style="width: 17rem">
+    <div v-click="3" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>無料で、専用のサーバーが要らない</div></div>
+    <div v-click="4" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>合鍵を配るのも、抜けた人を外すのも手作業</div><div class="text-base">コマンドを使えるエンジニア向け</div></div>
+  </div>
+</div>
+
+<div class="src">画面はイメージ。SOPS（getsops.io）、git-crypt</div>
+
+</EnbuStage>
+
+<!--
+3つめは、ファイルを暗号化してからGitに置く方法です。
+暗号化は、合鍵を持つ人にしか読めない形に変えることです。
+{SOPS|ソップス}や{git-crypt|ギットクリプト}といったツールがあります。
+[click:3] 無料で使えて、専用のサーバーも要りません。
+[click:4] ただし、合鍵を配るのも、抜けた人を外して暗号化し直すのも、手作業です。
+また、コマンドを使えるエンジニア向けの方法です。
+-->
+---
+title: 場面4：パスワード管理ツール
+est: 0:30
+clickEst: [7.324, 12.141, 16.642, 22.871, 30]
+section: 2
+---
+
+<EnbuStage :zoom="1.05">
+
+<div class="lead">場面4：パスワード管理ツールで共有する</div>
+
+<div class="flex items-center justify-center gap-5">
+  <AppWindow title="共有の設定" icon="🔐" width="19rem">
+    <div class="ui-row"><span>📄 開発用の.env</span></div>
+    <div class="ui-muted mt-1">共有する相手</div>
+    <div class="ui-row"><span>👩 社員12人</span><span class="ui-tag ok">契約済み</span></div>
+    <div class="ui-row"><span>🧑‍🎓 インターン3人</span><span class="ui-tag">追加の契約が要ることも</span></div>
+  </AppWindow>
+  <div class="flex flex-col gap-3" style="width: 17rem">
+    <div v-click="1" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>画面が分かりやすく、エンジニアでなくても使える</div></div>
+    <div v-click="2" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>1人ごとの月額料金</div><div class="text-base">1Passwordのビジネス向けは、1人あたり月8.99ドル</div></div>
+  </div>
+</div>
+
+<div class="src">画面はイメージ。料金は1Passwordの公式サイト（2026年12月21日に確認、年払い）</div>
+
+</EnbuStage>
+
+<!--
+4つめは、1PasswordやBitwardenなどのパスワード管理ツールで共有する方法です。
+[click:1] 画面が分かりやすく、エンジニアでなくても使えます。
+[click:2] ただし、多くは1人ごとの月額料金です。
+1Passwordのビジネス向けプランは、1人あたり月8.99ドルです。
+社外の協力者に長く渡し続けるなら、その人の分の契約が要ることが多いです。
+-->
+---
+title: 場面5：機密情報の管理サービス
+est: 0:35
+clickEst: [6.086, 11.243, 17.353, 21.337, 27.912, 35]
+section: 2
+---
+
+<EnbuStage :zoom="1.05">
+
+<div class="lead">場面5：機密情報の管理サービスを使う</div>
+
+<div class="flex items-center justify-center gap-5">
+  <AppWindow title="production" icon="☁️" width="19rem">
+    <div class="ui-row"><code>DATABASE_URL</code><span>●●●●●●</span></div>
+    <div class="ui-row"><code>STRIPE_KEY</code><span>●●●●●●</span></div>
+    <div class="ui-muted mt-1">値はサービスの運営会社のサーバーに保管</div>
+  </AppWindow>
+  <div class="flex flex-col gap-3" style="width: 17rem">
+    <div v-click="2" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>権限の管理や操作の記録など、機能が充実</div></div>
+    <div v-click="3" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>月額の費用がかかり、運営会社を信頼する前提</div><div class="text-base">Dopplerのチーム向けは、1人あたり月21ドル</div></div>
+  </div>
+</div>
+
+<div class="src">画面はイメージ。料金はDopplerの公式サイト（2026年12月21日に確認）</div>
+
+</EnbuStage>
+
+<!--
+5つめは、機密情報を管理するクラウドサービスを使う方法です。
+Dopplerや{AWS Secrets Manager|エーダブリューエス・シークレッツマネージャー}などがあります。
+[click:2] 権限の管理や、操作の記録など、機能が充実しています。
+[click:3] ただし、月額の費用がかかります。
+たとえばDopplerのチーム向けプランは、1人あたり月21ドルです。
+また、中身が守られるかどうかは、運営会社を信頼できるかにかかっています。
+-->
+---
+title: 5つの方法を比べる
+est: 0:33
+clickEst: [4.813, 13.378, 20.067, 25.743, 33]
+section: 2
+---
+
+<EnbuStage :zoom="1">
+
+<div class="lead">どの方法も、<span class="hl" :class="{ on: $clicks >= 2 }">どこかをあきらめている</span></div>
+
+<table class="cmp">
+  <thead><tr><th scope="col"></th><th scope="col">誰でも<br>使える画面</th><th scope="col">1人ごとの<br>月額なし</th><th scope="col">運営会社にも<br>中身が見えない</th><th scope="col">抜けた人に<br>新しい値が届かない</th><th scope="col">量子コンピューター<br>への備え</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">チャットに貼る</th><td>○</td><td>○</td><td>✗</td><td>✗</td><td>✗</td></tr>
+    <tr><th scope="row">Gitに入れる</th><td>✗</td><td>○</td><td>✗</td><td>✗</td><td>✗</td></tr>
+    <tr><th scope="row">SOPS</th><td>✗</td><td>○</td><td>○</td><td>△ 手作業</td><td>△ 一部のみ</td></tr>
+    <tr><th scope="row">1Password</th><td>○</td><td>✗</td><td>○</td><td>○</td><td>△ 通信のみ</td></tr>
+    <tr><th scope="row">Doppler</th><td>○</td><td>✗</td><td>✗</td><td>○</td><td>✗</td></tr>
+    <tr v-if="$clicks >= 3" class="enbu-choice"><th scope="row">💃 enbu</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+  </tbody>
+</table>
+<div class="src">2026年12月19日〜21日に、各社の公式資料で確認。SOPSの耐量子は一部の暗号方式だけ、1Passwordは通信の暗号化だけが対応</div>
+
+</EnbuStage>
+
+<style>
+.cmp { width: 100%; border-collapse: collapse; background: #fff; font-size: 1rem; line-height: 1.3; }
+.cmp th, .cmp td { padding: 0.4rem 0.5rem; text-align: center; border-bottom: 1px solid #d1d5db; }
+.cmp tbody th { text-align: left; }
+.cmp thead { color: #4b5563; background: #f3f4f6; font-size: 0.9rem; }
+.cmp .enbu-choice { color: #166534; background: #f0fdf4; font-weight: bold; font-size: 1.15rem; }
+</style>
+
+<!--
+この5つの方法を、表の項目で比べます。
+画面は手軽さ、月額は費用、残りの3つは安全さに関わる項目です。
+[click:2] どの方法も、手軽さ、費用、安全さのどれかをあきらめています。
+[click:3] enbuは、表の5つの項目をすべて満たすように作りました。
+調べた範囲では、5つすべてを満たす製品は、enbuのほかに見つかりませんでした。
+-->
+---
+title: §3：enbu
+est: 0:04
+clickEst: [4]
+section: 3
+sectionDivider: true
+---
+
+<EnbuSection :n="3" />
+
+<!--
+ここからは、enbuの話です。
+-->
+---
+title: enbuを一言で
+est: 0:18
+clickEst: [5.231, 10.934, 18]
+section: 3
 ---
 
 <EnbuStage :zoom="1.2">
 
-<div class="lead">鍵のかかった共有フォルダ。<br><span class="hl" :class="{ on: $clicks >= 1 }">合鍵はメンバーの PC の中だけ</span></div>
+<div class="lead">鍵のかかった共有フォルダ。<br><span class="hl" :class="{ on: $clicks >= 1 }">合鍵はメンバーのPCの中だけ</span></div>
 
 <div class="flex items-center justify-center gap-6">
   <div class="text-center"><div class="big-emoji">🧑‍💻</div><div>🔑</div></div>
   <div class="text-center"><div class="big-emoji">👩‍💻</div><div>🔑</div></div>
   <EnbuBox icon="📁🔒" title="共有フォルダ" sub="中身は暗号文" tone="accent" class="w-44" />
   <div class="text-center"><div class="big-emoji">🧑‍🎓</div><div>🔑</div></div>
-  <div v-click="1" class="text-center"><div class="big-emoji">🏢</div><div class="text-base">置き場所の会社<br>も私たちも<br><b class="ng-mark">開けられない</b></div></div>
+  <div v-click="1" class="text-center"><div class="big-emoji">🏢</div><div class="text-base">預ける会社も<br>enbuを作る私たちも<br><b class="ng-mark">中身は見えない</b></div></div>
 </div>
 
 </EnbuStage>
 
 <!--
-enbu を一言で言うと、鍵のかかった共有フォルダです
-[click:1] 合鍵は、承認されたメンバーの PC の中にだけあります。置き場所の会社にも、私たち開発者にも開けられません
+enbuを一言で言うと、鍵のかかった共有フォルダです。
+[click:1] 合鍵は、承認されたメンバーのPCの中にだけあります。
+ファイルを預ける会社にも、enbuを作っている私たちにも、中身は見えません。
 -->
-
 ---
 title: 仕組みの全体
-est: 0:27
-clickEst: [8.183, 17.114, 27]
-section: 2
+est: 0:36
+clickEst: [4.476, 12.235, 17.514, 25.954, 30.065, 36]
+section: 3
 ---
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">専用のサーバーは、<span class="hl" :class="{ on: $clicks >= 2 }">どこにもない</span></div>
+<div class="lead">enbu専用のサーバーは、<span class="hl on">どこにもない</span></div>
 
 <div class="overview">
   <div class="overview-pc">
-    <div class="font-bold text-lg">🧑‍💻 Alice の PC</div>
-    <div class="overview-file">📄 .env や証明書</div>
-    <div class="overview-app">💃 enbu <small>暗号化して署名</small></div>
+    <div class="font-bold text-lg">🧑‍💻 AliceさんのPC</div>
+    <div class="overview-file">📄 .envや証明書</div>
+    <div class="overview-app">💃 enbu <small>暗号化して電子署名</small></div>
   </div>
   <EnbuArrow label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
-  <div v-click="1" class="overview-store">
+  <div v-click="3" class="overview-store">
     <div class="font-bold text-lg">☁️ 今ある置き場所</div>
-    <div class="text-base mt-2">GitHub のパッケージ置き場<br>S3・社内のレジストリ</div>
+    <div class="text-base mt-2">GitHubのパッケージ置き場<br>S3・社内の置き場所</div>
     <div class="text-base font-bold mt-1">暗号文だけを保管</div>
   </div>
-  <EnbuArrow v-click="2" label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
-  <div v-click="2" class="overview-pc">
-    <div class="font-bold text-lg">👩‍💻 Bob の PC</div>
-    <div class="overview-app">💃 enbu <small>署名を確かめて復号</small></div>
+  <EnbuArrow v-click="5" label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
+  <div v-click="5" class="overview-pc">
+    <div class="font-bold text-lg">👩‍💻 BobさんのPC</div>
+    <div class="overview-app">💃 enbu <small>署名を確かめて取り出す</small></div>
     <div class="overview-file">📄 最新の値</div>
   </div>
 </div>
@@ -260,160 +519,68 @@ section: 2
 </style>
 
 <!--
-Alice が登録したファイルは、PC の中で暗号化され、書いた人の署名が付きます
-[click:1] 置き場所は、GitHub のパッケージ置き場や S3 など、もう持っているもので構いません
-[click:2] Bob の PC は、署名を確かめてから取り出します。専用のサーバーは、どこにもありません
+enbu専用のサーバーは、どこにもありません。
+Aliceさんが共有したファイルは、AliceさんのPCの中で暗号化され、電子署名が付きます。
+電子署名は、誰が書いたかを示すハンコのようなものです。
+[click:3] 置き場所は、GitHubのパッケージ置き場やAmazonの{S3|エススリー}など、すでに使っているもので構いません。
+置き場所には、暗号文しか置きません。
+[click:5] BobさんのPCは、署名を確かめてから中身を取り出します。
 -->
-
 ---
-title: .env から、あらゆる機密へ
-est: 0:24
-clickEst: [7.579, 16.911, 24]
-section: 2
+title: 使う人
+est: 0:30
+clickEst: [4.381, 9.721, 15.726, 21.731, 30]
+section: 3
 ---
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">.env の共有ツールから、<br><span class="hl" :class="{ on: $clicks >= 2 }">あらゆる機密の受け渡し基盤へ</span></div>
+<div class="lead">エンジニアから、<span class="hl" :class="{ on: $clicks >= 4 }">1,000人の会社まで</span></div>
 
-<div class="flex items-center justify-center gap-4">
-  <div class="flex flex-col gap-2">
-    <div class="card">⚙️ .env</div>
-    <div v-click="1" class="card">📜 証明書・設定ファイル</div>
-    <div v-click="1" class="card">📄 文書・PDF</div>
-  </div>
-  <EnbuArrow color="#dd2e44" size="3rem" />
-  <img src="./images/enbu.png" class="w-24" alt="enbu">
-  <EnbuArrow v-click="2" color="#dd2e44" size="3rem" />
-  <div v-click="2" class="flex flex-col gap-2">
-    <div class="card">🧑‍💻 個人・チーム</div>
-    <div class="card">🎓 サークル</div>
-    <div class="card">🏢 会社・社外の人</div>
-  </div>
+<div class="grid grid-cols-4 gap-3">
+  <div class="card"><div class="big-emoji">🔰</div><div class="font-bold">はじめての人</div><div class="text-base">GitHubのアカウントだけ</div></div>
+  <div class="card"><div class="big-emoji">🎓</div><div class="font-bold">大学のサークル</div><div class="text-base">代替わりしても引き継げる</div></div>
+  <div class="card"><div class="big-emoji">🏢</div><div class="font-bold">1,000人の会社</div><div class="text-base">部署ごとに見せる範囲を分ける</div></div>
+  <div v-click="4" class="card" style="border-color: #16a34a"><div class="big-emoji">🤝</div><div class="font-bold">社外の協力者</div><div class="text-base">必要な値だけを渡す</div></div>
 </div>
 
 </EnbuStage>
 
 <!--
-はじめは、GitHub で .env を共有するための道具として作りました
-[click:1] でも、中身はファイルを選びません。証明書も設定ファイルも文書も、同じ仕組みで渡せます
-[click:2] 目指しているのは、あらゆる機密を、誰とでも安全にやり取りできる基盤です
+enbuは、エンジニアだけのものではありません。
+GitHubのアカウントがあれば、はじめての人でも使えます。
+大学のサークルなら、代替わりしても、次の代に引き継げます。
+1,000人規模の会社なら、部署ごとに、見せる範囲を分けられます。
+[click:4] インターンや社外の協力者にも、その人の分の契約を買わずに、必要な値だけを渡せます。
 -->
-
 ---
-title: enbu の 3 つの約束
-est: 0:14
-clickEst: [4.545, 14]
-section: 2
----
-
-<EnbuStage :zoom="1.25">
-
-<div class="lead">enbu の<span class="hl" :class="{ on: $clicks >= 1 }"> 3 つの約束</span></div>
-
-<div class="grid grid-cols-3 gap-5">
-  <div class="card"><div class="big-emoji">🚫🖥️</div><div class="font-bold mt-1">専用サーバーを<br>持たない</div></div>
-  <div class="card"><div class="big-emoji">🙅‍♀️☁️</div><div class="font-bold mt-1">置き場所を<br>信用しない</div></div>
-  <div class="card"><div class="big-emoji">🤖</div><div class="font-bold mt-1">人の注意に<br>頼らない</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-enbu には、3 つの約束があります
-[click:1] 専用サーバーを持たない。置き場所を信用しない。そして、人の注意や手作業に頼らないことです
--->
-
----
-title: どこでも同じアプリ
-est: 0:21
-clickEst: [11.344, 21]
-section: 2
----
-
-<EnbuStage :zoom="1.2">
-
-<div class="lead">どの PC でも、<span class="hl" :class="{ on: $clicks >= 1 }">同じ使い心地</span></div>
-
-<div class="grid grid-cols-3 gap-4">
-  <div class="card"><div class="big-emoji">🖥️</div><div class="font-bold">デスクトップアプリ</div><div class="text-base">Windows・Mac・Linux</div></div>
-  <div class="card"><div class="big-emoji">🧩</div><div class="font-bold">VS Code 拡張</div><div class="text-base">エディターの中で</div></div>
-  <div class="card"><div class="big-emoji">⌨️</div><div class="font-bold">コマンド</div><div class="text-base">慣れた人や自動化に</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-enbu は、Windows、Mac、Linux のデスクトップアプリと、VS Code の拡張機能、そしてコマンドで使えます
-[click:1] どれも中身は同じなので、初心者はボタンで、慣れた人はコマンドで、同じワークスペースを一緒に使えます
--->
-
----
-title: §3 4 人の使い方
-est: 0:05
-clickEst: [5]
-section: 3
-sectionDivider: true
----
-
-<EnbuSection :n="3" />
-
-<!--
-では、4 人の使い方を見てみます
--->
-
----
-title: 登場する 4 人
-est: 0:11
-clickEst: [11]
-section: 3
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">誰でも、<span class="hl on">同じアプリで</span></div>
-
-<div class="grid grid-cols-4 gap-4">
-  <div class="card"><div class="big-emoji">🔰</div><div class="font-bold mt-1">はなこさん</div><div class="text-base">Git もターミナルも知らない</div></div>
-  <div class="card"><div class="big-emoji">🎓</div><div class="font-bold mt-1">大学のサークル</div><div class="text-base">毎年メンバーが入れ替わる</div></div>
-  <div class="card"><div class="big-emoji">🏢</div><div class="font-bold mt-1">1000 人の会社</div><div class="text-base">自社の基盤とルールで</div></div>
-  <div class="card"><div class="big-emoji">🤝</div><div class="font-bold mt-1">社外の協力者</div><div class="text-base">インターン・外注先</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-Git もターミナルも分からない初心者、毎年メンバーが入れ替わるサークル、1000 人の会社、そして社外の協力者です
--->
-
----
-title: はなこさん：始め方
-est: 0:31
-clickEst: [9.531, 20.015, 31]
+title: はなこさんの始め方
+est: 0:34
+clickEst: [5.521, 10.147, 16.298, 22.158, 28.019, 34]
 section: 3
 ---
 
 <EnbuStage :zoom="1.05">
 
-<div class="lead">🔰 必要なのは、<span class="hl" :class="{ on: $clicks >= 1 }">GitHub アカウントだけ</span></div>
+<div class="lead">🔰 必要なのは、<span class="hl" :class="{ on: $clicks >= 2 }">GitHubのアカウントだけ</span></div>
 
 <div class="flex items-start justify-center gap-5">
   <EnbuWindow width="27rem">
     <div class="ui-muted mb-1">チームの秘密のファイル（.env や証明書など）をエンドツーエンド暗号化で共有します。</div>
     <div class="font-bold mb-1">使い始めの流れ</div>
-    <div class="ui-step" :class="$clicks >= 1 ? 'done' : 'now'"><span class="n">1</span>GitHub にサインイン</div>
-    <div class="ui-step" :class="$clicks >= 2 ? 'done' : $clicks >= 1 ? 'now' : ''"><span class="n">2</span>プロジェクトのフォルダを開く</div>
-    <div class="ui-step" :class="$clicks >= 2 ? 'now' : ''"><span class="n">3</span>ワークスペースを作る、または参加する</div>
+    <div class="ui-step" :class="$clicks >= 2 ? 'done' : 'now'"><span class="n">1</span>GitHub にサインイン</div>
+    <div class="ui-step" :class="$clicks >= 3 ? 'done' : $clicks >= 2 ? 'now' : ''"><span class="n">2</span>プロジェクトのフォルダを開く</div>
+    <div class="ui-step" :class="$clicks >= 3 ? 'now' : ''"><span class="n">3</span>ワークスペースを作る、または参加する</div>
     <div class="ui-step"><span class="n">4</span>承認してもらう</div>
     <div class="mt-2 text-right"><span class="ui-btn primary">はじめる</span></div>
   </EnbuWindow>
   <div class="flex flex-col gap-3" style="width: 15rem">
-    <EnbuWindow v-click="1" title="GitHub にサインイン" width="15rem">
+    <EnbuWindow v-click="2" title="GitHub にサインイン" width="15rem">
       <div class="ui-muted">github.com/login/device で次のコードを入力してください</div>
       <div class="ui-code my-1">WDJB-MJHT</div>
       <span class="ui-btn">コードをコピー</span> <span class="ui-btn primary">ブラウザで開く</span>
     </EnbuWindow>
-    <EnbuWindow v-click="2" title="保存先" width="15rem">
+    <EnbuWindow v-click="3" title="保存先" width="15rem">
       <div class="ui-muted">GitHub のパッケージ置き場（GHCR）を提案</div>
       <div class="mt-1 text-right"><span class="ui-btn primary">ワークスペースを作成</span></div>
     </EnbuWindow>
@@ -423,21 +590,23 @@ section: 3
 </EnbuStage>
 
 <!--
-はなこさんは、ターミナルを開いたことがありません。アプリを起動すると、やることが 4 つ並んでいます
-[click:1] サインインは、表示されたコードを GitHub の画面に入れるだけ。パスワードを enbu に入力することはありません
-[click:2] フォルダを選んでワークスペースを作成します。保存先は、enbu が GitHub のパッケージ置き場を提案してくれます
+ここからは、コマンドを打ったことがない、はなこさんの例です。
+アプリを開くと、やることが4つ並んでいます。
+[click:2] サインインは、表示されたコードをGitHubの画面に入れるだけです。
+[click:3] 次に、プロジェクトのフォルダを開いて、ワークスペースを作ります。
+ワークスペースは、さきほどの鍵のかかった共有フォルダのことです。
+置き場所は、enbuがGitHubのパッケージ置き場を提案します。
 -->
-
 ---
-title: はなこさん：共有する
-est: 0:17
-clickEst: [7.773, 17]
+title: はなこさんが共有する
+est: 0:16
+clickEst: [6.737, 16]
 section: 3
 ---
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">🔰 送るのは、<span class="hl on">ボタン 1 つ</span></div>
+<div class="lead">🔰 送るのは、<span class="hl on">ボタン1つ</span></div>
 
 <div class="flex items-start justify-center gap-5">
   <EnbuWindow title="共有ファイル" width="24rem">
@@ -455,14 +624,13 @@ section: 3
 </EnbuStage>
 
 <!--
-.env をアプリに登録して、変更を送信ボタンを押せば、共有は完了です
-[click:1] 値は画面の上で編集できます。ふだんは伏せ字なので、画面共有の最中でも安心です
+共有するファイルを選んで、「変更を送信」を押せば、共有は終わりです。
+[click:1] 値は、アプリの画面で編集できます。ふだんは伏せ字なので、画面共有の最中でも安心です。
 -->
-
 ---
-title: はなこさん：仲間を迎える
-est: 0:25
-clickEst: [7.318, 16.458, 25]
+title: 仲間を迎える
+est: 0:23
+clickEst: [7.423, 15.675, 23]
 section: 3
 ---
 
@@ -474,10 +642,8 @@ section: 3
   <EnbuWindow title="新しい端末で参加しますか？" width="16rem">
     <div class="ui-muted">参加申請を管理者に送ります</div>
     <div class="mt-1"><span class="ui-btn primary">参加申請を作成</span></div>
-    <div class="mt-2 ui-muted">比較コード</div>
-    <div class="ui-code">482 913</div>
-  </EnbuWindow>
-  <div v-click="1" class="text-center"><div class="big-emoji">📞</div><div class="text-base font-bold">端末 ID を<br>電話や対面で確認</div></div>
+      </EnbuWindow>
+  <div v-click="1" class="text-center"><div class="big-emoji">📞</div><div class="text-base font-bold">相手のPCのIDを<br>電話や対面で確認</div></div>
   <EnbuWindow v-click="1" title="チームの端末を追加" width="16rem">
     <div class="ui-muted">別の経路で確認した端末 ID</div>
     <div class="ui-row"><code>sha384:7f2c…e91a</code></div>
@@ -485,103 +651,139 @@ section: 3
   </EnbuWindow>
 </div>
 
-<div v-click="2" class="benefit">コマンドは 1 回も打っていない。なりすましの端末は入れない</div>
+<div v-click="2" class="benefit">コマンドは1回も打っていない。なりすましを防げる</div>
 
 </EnbuStage>
 
 <!--
-仲間が参加するときは、アプリで参加申請を作って、管理者に送ります
-[click:1] 管理者は、電話や対面で相手の端末 ID を確かめてから、承認ボタンを押します
-[click:2] これで、なりすました人の端末は入れません。ここまで、コマンドは一度も打っていません
+仲間が加わるときは、アプリで参加申請を作って、管理者のはなこさんに送ります。
+[click:1] はなこさんは、相手のPCに出ているIDを電話や対面で確かめてから、承認します。
+[click:2] これで、なりすましを防げます。ここまで、コマンドは1回も打っていません。
 -->
-
 ---
-title: サークル
-est: 0:29
-clickEst: [7.301, 18.793, 29]
+title: 開発の流れに組み込む
+est: 0:30
+clickEst: [5.061, 12.494, 19.022, 24.719, 30]
 section: 3
 ---
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">🎓 サークル：<span class="hl" :class="{ on: $clicks >= 1 }">毎年の引き継ぎを、アプリに任せる</span></div>
+<div class="lead">エンジニアは、<span class="hl" :class="{ on: $clicks >= 1 }">ファイルを書かずに使える</span></div>
 
-<div class="grid grid-cols-2 gap-4">
-  <div class="card text-left">
-    <div class="font-bold mb-2">😰 今</div>
-    <div>📱 部の SNS のパスワードを、トークで回す</div>
-    <div>🎓 卒業した先輩も、ずっと知ったまま</div>
+<div class="flex flex-col items-center gap-4">
+  <div v-click="1" class="term" style="width: 35rem">
+    <div><span class="ps">$</span> enbu run -- npm start</div>
+    <div class="cm"># 値をファイルに書かず、アプリに直接渡して起動する</div>
   </div>
-  <div v-click="1" class="card text-left" style="border-color: #16a34a; background: #f0fdf4">
-    <div class="font-bold mb-2">💃 enbu</div>
-    <div>🙋 新入生は、承認するだけ</div>
-    <div>🔁 卒業生を外すと、新しい鍵で暗号化し直す</div>
-    <div v-click="2">🆓 enbu の利用料はかからない</div>
+  <div v-click="3" class="card text-left" style="width: 35rem; border-color: #16a34a">🤖 AIに作業を任せるときも、許可した変数だけを渡す<div class="text-base">AIとのやり取りに値が出ても、自動で伏せ字にする</div></div>
+</div>
+
+</EnbuStage>
+
+<!--
+エンジニアは、ふだんの開発の流れにも組み込めます。
+[click:1] enbu runを使うと、値をファイルに書かずに、アプリに直接渡して起動できます。
+ファイルに書かないので、場面2のように、Gitに入れてしまうこともありません。
+[click:3] AIに作業を任せるときは、許可した変数だけを渡します。
+AIとのやり取りに値が出ても、自動で伏せ字にします。
+-->
+---
+title: 同時に書き換えても消えない
+est: 0:22
+clickEst: [6.457, 13.841, 22]
+section: 3
+---
+
+<EnbuStage :zoom="1.15">
+
+<div class="lead">2人が同時に変えても、<span class="hl" :class="{ on: $clicks >= 1 }">消えない</span></div>
+
+<div class="flex items-center justify-center gap-4">
+  <div class="flex flex-col gap-2">
+    <div class="card text-left">🧑‍💻 Aliceさん：<code>DB_URL</code>を変更</div>
+    <div class="card text-left">👩‍💻 Bobさん：<code>MAIL_KEY</code>を追加</div>
+  </div>
+  <EnbuArrow v-click="1" label="変数ごとにまとめる" color="#16a34a" size="4rem" />
+  <div v-click="1" class="card text-left" style="border-color: #16a34a">
+    <div><code>DB_URL</code>=新しい値 ✅</div>
+    <div><code>MAIL_KEY</code>=追加した値 ✅</div>
+    <div class="text-base mt-1">同じ変数がぶつかったら、両方を残して選ぶ</div>
   </div>
 </div>
 
 </EnbuStage>
 
 <!--
-サークルでは、共有アカウントのパスワードが、毎年トークで引き継がれていきます
-[click:1] enbu なら、新入生は承認するだけ。卒業した人を外すと、新しい鍵で今の値を暗号化し直します
-[click:2] 覚えている古い値は消せないので、パスワード自体は変えてもらいます。enbu の利用料は、かかりません
+AliceさんとBobさんが、同じ.envを同時に書き換えたとします。
+[click:1] enbuは、変数ごとに自動でまとめます。どちらの変更も消えません。
+同じ変数がぶつかったときは、上書きせずに両方を残して、どちらにするかを選んでもらいます。
 -->
-
 ---
-title: 1000 人の会社
-est: 0:24
-clickEst: [7.687, 15.197, 24]
+title: 抜けた人には届かない
+est: 0:26
+clickEst: [7.522, 17.511, 26]
 section: 3
 ---
 
-<EnbuStage :zoom="1.1">
+<EnbuStage :zoom="1.15">
 
-<div class="lead">🏢 1000 人の会社：<span class="hl" :class="{ on: $clicks >= 1 }">自社の基盤とルールで</span></div>
+<div class="lead">外したPCには、<span class="hl" :class="{ on: $clicks >= 1 }">新しい値が届かない</span></div>
 
-<div class="flex flex-col gap-3 items-center">
-  <div class="card text-left" style="width: 36rem">📦 置き場所は、社内のコンテナレジストリや S3 互換ストレージにできる</div>
-  <div v-click="1" class="card text-left" style="width: 36rem">📜 誰が見て、誰が変えられるかを、標準のルール言語 <b>Rego</b> で判定<div class="text-base text-gray-600">管理者 / メンバー / 見るだけ / 見る・変える</div></div>
-  <div v-click="2" class="card text-left" style="width: 36rem">📈 人が増えても軽いまま。1000 人の規模を毎晩の自動テストで確かめている</div>
+<div class="flex items-center justify-center gap-5">
+  <div class="card" style="width: 15rem"><div class="big-emoji">👋💻</div><div class="font-bold">メンバーが抜けた<br>PCをなくした</div></div>
+  <EnbuArrow v-click="1" label="PCを外す" color="#dc2626" size="4rem" />
+  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">🔑 合鍵を新しくして暗号化し直す<div class="text-base">外したあとに変えた値は、そのPCでは読めない。外す前に見られた値は変えておく</div></div>
 </div>
 
 </EnbuStage>
 
 <!--
-会社では、置き場所を、社内のレジストリや S3 互換のストレージにできます
-[click:1] 誰が見られて、誰が変えられるかは、Rego という標準のルール言語で判定します
-[click:2] 人が増えても重くならないように作っていて、1000 人の規模を毎晩の自動テストで確かめています
+メンバーが抜けたときや、PCをなくしたときは、そのPCをワークスペースから外します。
+[click:1] enbuは合鍵を新しくして、暗号化し直します。外したあとに変えた値は、そのPCでは読めません。
+ただし、外す前に見られた値は相手の手元に残るので、大事な値は変えておくと安全です。
 -->
-
 ---
-title: 社外の協力者
-est: 0:32
-clickEst: [8.287, 21.495, 32]
+title: 1,000人でも動く
+est: 0:36
+clickEst: [5.108, 14.538, 24.679, 31.113, 36]
 section: 3
 ---
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">🤝 社外の人とも、<span class="hl" :class="{ on: $clicks >= 1 }">席を買わずに</span></div>
+<div class="lead">1,000人のチームでも、<span class="hl" :class="{ on: $clicks >= 1 }">動く</span></div>
 
-<div class="flex flex-col gap-3 items-center">
-  <div class="card text-left" style="width: 36rem">📅 インターンや外注先は、期間中だけ端末を承認し、終わったら外す</div>
-  <div v-click="1" class="card text-left" style="width: 36rem">💸 共有のために、高価なサービスの席を人数分買い足さなくていい</div>
-  <div v-click="2" class="card text-left" style="width: 36rem">👤 Google アカウントなどで相手を指定して招待<span class="plan-tag">構想</span></div>
+<div class="flex items-stretch justify-center gap-4">
+  <div v-click="1" class="stat" style="width: 15rem">
+    <div class="num">毎晩</div>
+    <div>1,000人のチームを作って、主な操作がそれぞれ1分以内に終わるかを自動テストで確認</div>
+  </div>
+  <div v-click="2" class="stat" style="width: 15rem">
+    <div class="num">0.3秒</div>
+    <div>1,000人のチームで値を読み出す時間。通信量は約20KBで、10人でも2,000人でも同じ</div>
+  </div>
+  <div v-click="2" class="stat" style="width: 15rem">
+    <div class="num">1.4秒</div>
+    <div>1,000人のチームで、メンバーを1人追加する時間</div>
+  </div>
 </div>
+
+<div class="src">手元のPC（4コア）で、メモリ上の置き場所を使って測定。ネットワークの遅れは含まない（2026年12月21日、enbu ca9c356）</div>
 
 </EnbuStage>
 
 <!--
-外部の協力者やインターン生には、期間中だけ端末を承認して、終わったら外します
-[click:1] 共有のためだけに、高価なサービスの席を、人数分買い足す必要はありません。契約が終わった日に外せば、それ以降に変えた値は届きません
-[click:2] 今は GitHub アカウントが前提ですが、Google アカウントなどで相手を指定して招待できるようにする構想もあります
+人数が増えても使えるかどうかも、確かめています。
+[click:1] 毎晩の自動テストで、1,000人のチームを作り、主な操作がそれぞれ1分以内に終わることを確かめています。
+[click:2] 手元のPCで、ネットワークの時間を除いて測りました。1,000人のチームでも、値の読み出しは0.3秒です。
+通信量は約20KBで、10人でも2,000人でも変わりません。
+メンバーの追加も、1.4秒ほどで終わります。
 -->
-
 ---
-title: §4 実際の場面
-est: 0:05
-clickEst: [5]
+title: §4：安全を支える技術
+est: 0:09
+clickEst: [9]
 section: 4
 sectionDivider: true
 ---
@@ -589,193 +791,141 @@ sectionDivider: true
 <EnbuSection :n="4" />
 
 <!--
-では、実際の場面でどう変わるかです
+次に、enbuの安全を支える技術です。多くは、広く使われている標準の技術です。
 -->
-
 ---
-title: 入社初日
-est: 0:26
-clickEst: [10.214, 16.972, 26]
+title: 鍵はチップから出ない
+est: 0:28
+clickEst: [5.087, 11.965, 22.042, 28]
+section: 4
+---
+
+<EnbuStage :zoom="1.1">
+
+<div class="lead">合鍵は、<span class="hl" :class="{ on: $clicks >= 2 }">PCのセキュリティチップで守る</span></div>
+
+<div class="flex items-center justify-center gap-5">
+  <div class="card" style="width: 14rem"><div class="big-emoji">🪟🐧</div><div class="font-bold">TPM</div><div class="text-base">WindowsやLinuxのPC</div></div>
+  <div class="card" style="width: 14rem"><div class="big-emoji">🍎</div><div class="font-bold">Secure Enclave</div><div class="text-base">Mac</div></div>
+  <div v-click="2" class="card text-left" style="width: 16rem; border-color: #16a34a">🔑 合鍵を開けるPCごとの鍵は、チップの外に出ない<div class="text-base">PCからファイルを盗まれても、合鍵は使えない</div></div>
+</div>
+
+<div class="src">Microsoft「Trusted Platform Module Technology Overview」、Apple「プラットフォームセキュリティガイド」</div>
+
+</EnbuStage>
+
+<!--
+合鍵は、PCの中のセキュリティチップで守ります。
+WindowsやLinuxではTPM、Macでは{Secure Enclave|セキュアエンクレーブ}というチップです。
+[click:2] 正確には、合鍵を開けるための、PCごとの鍵をチップで守ります。この鍵は、チップの外に取り出せません。
+そのため、PCからファイルを盗まれても、合鍵は使えません。
+-->
+---
+title: 量子コンピューターに備える
+est: 0:43
+clickEst: [9.617, 20.561, 26.972, 32.983, 43]
+section: 4
+---
+
+<EnbuStage :zoom="1.1">
+
+<div class="lead">量子コンピューターにも、<span class="hl" :class="{ on: $clicks >= 3 }">今から備える</span></div>
+
+<div class="flex items-center justify-center gap-5">
+  <div class="card" style="width: 15rem"><div class="big-emoji">📥⏳⚛️</div><div class="font-bold">今集めて、将来解読する</div><div class="text-base">保存された暗号文が狙われる</div></div>
+  <div v-click="1" class="stat" style="width: 15rem"><div class="num">2035年</div><div>米国NISTが示した、今の主な暗号を切り替える期限（一部は2030年から非推奨）</div></div>
+  <div v-click="3" class="card" style="width: 15rem; border-color: #16a34a"><div class="big-emoji">🔒🔒</div><div class="font-bold">enbuは二重にかける</div><div class="text-base">今の暗号と、新しい耐量子暗号（FIPS 203・204）</div></div>
+</div>
+
+<div class="src">NIST IR 8547「Transition to Post-Quantum Cryptography Standards」（2026年10月）</div>
+
+</EnbuStage>
+
+<!--
+暗号には、今のうちに暗号文を集めておき、将来、量子コンピューターで解読されるという心配があります。
+[click:1] アメリカで標準を決める機関、NISTは、今の主な暗号を、2035年までに新しい暗号へ切り替える方針です。
+一部の暗号は、2030年から使わないよう求めています。
+[click:3] 耐量子暗号は、量子コンピューターでも解けないとされる暗号です。
+enbuは、NISTが2024年に定めた耐量子暗号と、今の暗号を、必ず組み合わせて使っています。
+-->
+---
+title: ルールも置き場所も標準
+est: 0:30
+clickEst: [6.733, 13.045, 18.688, 23.391, 30]
 section: 4
 ---
 
 <EnbuStage :zoom="1.05">
 
-<div class="lead">入社初日：<span class="hl" :class="{ on: $clicks >= 1 }">承認された瞬間に、最新の値</span></div>
+<div class="lead">ルールも置き場所も、<span class="hl" :class="{ on: $clicks >= 3 }">広く使われている標準に合わせる</span></div>
 
-<div class="flex items-center justify-center gap-5">
-  <div class="card text-left" style="width: 17rem">
-    <div class="font-bold mb-1">😰 今まで</div>
-    <div>先輩に DM で .env をもらう</div>
-    <div class="ng-mark">→ 古い値で動かない</div>
+<div class="flex items-start justify-center gap-5">
+  <div class="rego" style="width: 30rem">
+
+```rego
+package enbu
+
+# 見られる人：メンバーと、この環境（本番用など）の担当者
+readers(env) := members | env_role("viewer", env.id) | env_role("editor", env.id) if not restricted(env)
+
+reads(device, env) if device in readers(env)
+```
+
   </div>
-  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">
-    <div class="font-bold mb-1">💃 enbu</div>
-    <div>承認されたら「この端末に保存」</div>
-    <div class="ok-mark">→ いつも最新の値</div>
+  <div v-click="3" class="flex flex-col gap-2" style="width: 15rem">
+    <div class="card text-left">📦 <b>OCI</b><div class="text-base">ソフトウェアを配る置き場所の標準</div></div>
+    <div class="card text-left">🪣 <b>S3</b><div class="text-base">AWSなどのファイル置き場</div></div>
   </div>
 </div>
 
-<div v-click="2" class="term mx-auto mt-4" style="width: 35rem">
-  <div><span class="ps">$</span> enbu run -- npm start</div>
-  <div class="cm"># .env をファイルに書かず、環境変数として渡して起動</div>
-  <div class="cm"># 渡す変数は初回に確認。ログに出た値は伏せる</div>
-</div>
+<div class="src">enbuに最初から入っているルール（pkg/policy/default.rego）から抜粋。RegoはOPAの言語で、OPAは2021年にCNCFの卒業プロジェクトになった</div>
 
 </EnbuStage>
 
-<!--
-入社初日。今までは先輩に .env を送ってもらい、古い値で動かないこともありました
-[click:1] enbu なら、承認された瞬間に、最新の値が届きます
-[click:2] enbu run を使えば、値をファイルに書かずに、環境変数としてアプリに渡して起動できます
--->
+<style>
+.rego .slidev-code { font-size: 0.85rem !important; line-height: 1.5 !important; white-space: pre-wrap; }
+</style>
 
+<!--
+誰が見られて、誰が変えられるかは、Regoという言語で書いたルールで決めます。
+Regoは、大きなシステムの権限管理で広く使われている言語です。
+サーバーがなくても、全員のPCで判定がそろいます。
+[click:3] 置き場所とのやり取りも、標準に合わせています。
+ソフトウェアを配る置き場所の標準である{OCI|オーシーアイ}と、{S3|エススリー}の方式です。
+-->
 ---
-title: AI に作業を任せる日
-est: 0:19
-clickEst: [10.233, 19]
+title: 壊れにくく作る
+est: 0:49
+clickEst: [8.244, 16.562, 23.923, 32.806, 39.75, 49]
 section: 4
 ---
 
-<EnbuStage :zoom="1.15">
+<EnbuStage :zoom="1.1">
 
-<div class="lead">AI に任せる日も、<span class="hl" :class="{ on: $clicks >= 1 }">渡すのは必要な値だけ</span></div>
+<div class="lead">たくさんのPCがばらばらに動いても、<span class="hl" :class="{ on: $clicks >= 5 }">壊れにくい</span></div>
 
-<div class="flex items-center justify-center gap-5">
-  <div class="card text-left" style="width: 17rem">
-    <div class="font-bold mb-1">😰 今まで</div>
-    <div>🤖 .env ごと AI に読ませる</div>
-    <div class="ng-mark">→ ログや会話に値が残る</div>
-  </div>
-  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">
-    <div class="font-bold mb-1">💃 enbu run</div>
-    <div>✅ 許可した変数だけを渡す</div>
-    <div class="ok-mark">→ ログに出た値は伏せ字</div>
-  </div>
+<div class="flex items-stretch justify-center gap-4">
+  <div v-click="1" class="card text-left" style="width: 16rem">📐 <b>形式検証</b><div class="text-base">起こりうる場合を、数学的に調べる</div><div class="text-base">AWSも自社のデータベースのバグを見つけた方法</div></div>
+  <div v-click="3" class="card text-left" style="width: 16rem">🎲 <b>決定的シミュレーションテスト</b><div class="text-base">通信の遅れや順番の入れ替わりを、毎晩1,024通り試す</div><div class="text-base">FoundationDBなどで使われてきた方法</div></div>
+  <div v-click="5" class="card text-left" style="width: 16rem; border-color: #16a34a">🐛 <b>見つけて直したバグ</b><div class="text-base">同時に書き換えたとき、外したPCの鍵が残ってしまう</div></div>
 </div>
+
+<div class="src">Newcombeら「How Amazon Web Services Uses Formal Methods」（CACM 2015）、FoundationDB「Simulation and Testing」</div>
 
 </EnbuStage>
 
 <!--
-AI に開発を任せる場面も増えました。.env をそのまま読ませると、値がログや会話に残ってしまいます
-[click:1] enbu run なら、許可した変数だけをファイルに書かずに渡し、ログに出た値は自動で伏せ字にします
+専用のサーバーがないので、PCがばらばらに動いても、データが壊れないようにする必要があります。
+[click:1] そこで、設計の段階で、起こりうる場合を数学的に調べる形式検証を使っています。
+AWSも、この方法で、自社のデータベースの重大なバグを見つけています。
+[click:3] さらに、通信の遅れや順番の入れ替わりをわざと起こすテストを、毎晩1,024通り回しています。
+決定的シミュレーションテストという方法で、FoundationDBなどで使われてきました。
+[click:5] 実際に、同時に書き換えたときに、外したPCの鍵が残ってしまうバグを、このテストで見つけて直しました。
 -->
-
 ---
-title: 同時に書き換えても消えない
-est: 0:19
-clickEst: [6.861, 19]
-section: 4
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">2 人が同時に変えても、<span class="hl" :class="{ on: $clicks >= 1 }">消えない</span></div>
-
-<div class="flex items-center justify-center gap-4">
-  <div class="flex flex-col gap-2">
-    <div class="card text-left">🧑‍💻 Alice：<code>DB_URL</code> を変更</div>
-    <div class="card text-left">👩‍💻 Bob：<code>MAIL_KEY</code> を追加</div>
-  </div>
-  <EnbuArrow v-click="1" label="変数ごとに統合" color="#16a34a" size="4rem" />
-  <div v-click="1" class="card text-left" style="border-color: #16a34a">
-    <div><code>DB_URL</code>=新しい値 ✅</div>
-    <div><code>MAIL_KEY</code>=追加された値 ✅</div>
-    <div class="text-base mt-1">同じ変数どうしは、両方残して選ぶ</div>
-  </div>
-</div>
-
-</EnbuStage>
-
-<!--
-Alice と Bob が、同じ .env を同時に書き換えました
-[click:1] enbu は、変数ごとに自動で統合します。同じ変数がぶつかったときは、黙って上書きせず、両方を残して選んでもらいます
--->
-
----
-title: 証明書を更新した日
-est: 0:24
-clickEst: [10.47, 24]
-section: 4
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">証明書を更新した日：<span class="hl" :class="{ on: $clicks >= 1 }">全員に、最新が届く</span></div>
-
-<div class="flex items-center justify-center gap-5">
-  <div class="card text-left" style="width: 17rem">
-    <div class="font-bold mb-1">😰 今まで</div>
-    <div>📎 新しい証明書をメールで配る</div>
-    <div class="ng-mark">→ 誰かが古いまま</div>
-  </div>
-  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">
-    <div class="font-bold mb-1">💃 enbu</div>
-    <div>📜 差し替えて「変更を送信」</div>
-    <div class="ok-mark">→ 次の同期で全員が最新</div>
-  </div>
-</div>
-
-</EnbuStage>
-
-<!--
-サーバーの証明書を更新した日。今までは、新しいファイルをメールで配り、誰かが古いまま使い続けていました
-[click:1] enbu なら、差し替えて送信するだけ。次に同期したとき、全員の手元が最新になります。.env 以外のファイルでも同じです
--->
-
----
-title: PC を買い替えた日
-est: 0:18
-clickEst: [9.717, 18]
-section: 4
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">PC を買い替えた日：<span class="hl" :class="{ on: $clicks >= 1 }">鍵を持ち運ばない</span></div>
-
-<div class="flex items-center justify-center gap-4">
-  <EnbuBox icon="💻" title="新しい PC" sub="参加申請を作る" class="w-40" />
-  <EnbuArrow color="#16a34a" size="3rem" />
-  <EnbuBox icon="👑" title="管理者" sub="確かめて承認" class="w-40" />
-  <EnbuArrow v-click="1" color="#9ca3af" size="3rem" />
-  <EnbuBox v-click="1" icon="🗑️" title="古い PC" sub="一覧から外す" tone="muted" class="w-40" />
-</div>
-
-</EnbuStage>
-
-<!--
-PC を買い替えた日。新しい PC からも、同じように参加申請を作り、承認してもらいます
-[click:1] 鍵をファイルでコピーして持ち運ぶ必要はありません。古い PC は一覧から外すだけです
--->
-
----
-title: 消しても戻せる、なくしても追い出せる
-est: 0:20
-clickEst: [6.104, 20]
-section: 4
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">消しても戻せる。<span class="hl" :class="{ on: $clicks >= 1 }">なくしても、追い出せる</span></div>
-
-<div class="grid grid-cols-2 gap-5">
-  <div class="card"><div class="big-emoji">🗑️</div><div class="font-bold">.env を消した</div><div>→ バージョン履歴から取り出す</div></div>
-  <div v-click="1" class="card"><div class="big-emoji">💻💨</div><div class="font-bold">PC をなくした</div><div>→ その端末を外す。<br>それ以降の値は読めない</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-うっかり .env を消しても、バージョン履歴から取り出せます
-[click:1] PC をなくしたら、その端末を外します。外した後に書いた値は、その PC では読めません。この性質は数学的にも証明しています
--->
-
----
-title: §5 裏側は標準技術
-est: 0:06
-clickEst: [6]
+title: §5：これから
+est: 0:04
+clickEst: [4]
 section: 5
 sectionDivider: true
 ---
@@ -783,492 +933,55 @@ sectionDivider: true
 <EnbuSection :n="5" />
 
 <!--
-裏側は、オレオレではなく、標準技術の組み合わせです
+最後に、これからの話です。
 -->
-
 ---
-title: 標準技術の組み合わせ
-est: 0:17
-clickEst: [4.846, 17]
-section: 5
----
-
-<EnbuStage :zoom="1.05">
-
-<div class="lead">独自の暗号は、<span class="hl" :class="{ on: $clicks >= 1 }">発明しない</span></div>
-
-<div class="grid grid-cols-4 gap-3">
-  <div class="card"><div class="font-bold">🔒 暗号化</div><div class="text-base">age<br>耐量子暗号つき</div></div>
-  <div class="card"><div class="font-bold">㊞ 署名</div><div class="text-base">電子署名<br>耐量子暗号つき</div></div>
-  <div class="card"><div class="font-bold">🔑 鍵の保管</div><div class="text-base">TPM 2.0<br>Secure Enclave</div></div>
-  <div class="card"><div class="font-bold">📜 権限</div><div class="text-base">OPA / Rego</div></div>
-  <div v-click="1" class="card"><div class="font-bold">📦 置き場所</div><div class="text-base">OCI / S3</div></div>
-  <div v-click="1" class="card"><div class="font-bold">👤 ログイン</div><div class="text-base">GitHub OAuth</div></div>
-  <div v-click="1" class="card"><div class="font-bold">🚚 配布</div><div class="text-base">署名つきの配布</div></div>
-  <div v-click="1" class="card"><div class="font-bold">🧪 検証</div><div class="text-base">形式検証<br>DST</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-enbu は、独自の暗号を発明していません
-[click:1] 暗号化、署名、鍵の保管、権限、置き場所。どれも、広く使われて検証されてきた標準の部品を組み合わせています
--->
-
----
-title: 鍵とハンコ
-est: 0:17
-clickEst: [7.915, 17]
-section: 5
----
-
-<EnbuStage :zoom="1.2">
-
-<div class="lead">鍵をかけて、<span class="hl" :class="{ on: $clicks >= 1 }">ハンコを押す</span></div>
-
-<div class="grid grid-cols-2 gap-6">
-  <div class="card"><div class="big-emoji">🔒</div><div class="font-bold">鍵をかける</div><div class="text-base">開けられるのは、メンバーの PC だけ</div></div>
-  <div v-click="1" class="card"><div class="big-emoji">㊞</div><div class="font-bold">ハンコを押す</div><div class="text-base">誰が書いたかが分かり、すり替えに気付く</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-ファイルには鍵をかけます。開けられるのは、承認されたメンバーの PC だけです
-[click:1] さらに、書いた人のハンコに当たる署名を押します。誰かがすり替えても、enbu が自動で気付きます
--->
-
----
-title: 鍵はチップから出ない
-est: 0:16
-clickEst: [7.359, 16]
+title: これから
+est: 0:25
+clickEst: [7.461, 15.631, 25]
 section: 5
 ---
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">秘密鍵は、<span class="hl" :class="{ on: $clicks >= 1 }">PC のセキュリティチップから出ない</span></div>
+<div class="lead">会社で使うための機能を、<span class="hl" :class="{ on: $clicks >= 2 }">足していく</span></div>
 
-<div class="grid grid-cols-3 gap-4">
-  <div class="card"><div class="font-bold">🪟 Windows / 🐧 Linux</div><div>TPM 2.0</div></div>
-  <div class="card"><div class="font-bold">🍎 Mac</div><div>Secure Enclave</div></div>
-  <div class="card"><div class="font-bold">🐧 WSL</div><div>Windows の TPM を使う</div></div>
-</div>
-
-<div v-click="1" class="benefit">鍵ファイルごと盗まれても、ほかの PC では使えない</div>
-
-<div class="src">チップがない PC では、OS の鍵保管庫(キーチェーンなど)を使う</div>
-
-</EnbuStage>
-
-<!--
-秘密鍵は、PC に入っているセキュリティチップ、TPM の中で作ります
-[click:1] 鍵はチップの外に取り出せないので、データを丸ごと盗まれても、ほかの PC では使えません
--->
-
----
-title: 量子コンピュータにも備える
-est: 0:29
-clickEst: [7.024, 18.037, 29]
-section: 5
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead">量子コンピュータにも、<span class="hl" :class="{ on: $clicks >= 2 }">今から備える</span></div>
-
-<div class="flex items-center justify-center gap-5">
-  <div class="card" style="width: 15rem"><div class="big-emoji">📥⏳⚛️</div><div class="font-bold">今盗んで、将来解く</div><div class="text-base">保存された暗号文が狙われる</div></div>
-  <div v-click="1" class="stat" style="width: 15rem"><div class="num">2030 / 2035</div><div>米 NIST：今の公開鍵暗号を 2030 年に非推奨、2035 年に廃止する方針</div></div>
-  <div v-click="2" class="card" style="width: 15rem; border-color: #16a34a"><div class="big-emoji">🔒🔒</div><div class="font-bold">enbu は必ず二重</div><div class="text-base">従来の暗号 + 耐量子暗号<br>(FIPS 203 / 204)</div></div>
-</div>
-
-<div class="src">NIST IR 8547「Transition to Post-Quantum Cryptography Standards」</div>
-
-</EnbuStage>
-
-<!--
-今日盗まれた暗号文が、将来、量子コンピュータで解かれるおそれがあります
-[click:1] アメリカの NIST は、今の公開鍵暗号を 2030 年に非推奨、2035 年に廃止する方針です
-[click:2] enbu は、従来の暗号と耐量子暗号を、必ず二重にかけています。片方が破られても、中身は読めません
--->
-
----
-title: ルールも置き場所も標準
-est: 0:22
-clickEst: [10.095, 22]
-section: 5
----
-
-<EnbuStage :zoom="1.05">
-
-<div class="lead">ルールも置き場所も、<span class="hl" :class="{ on: $clicks >= 1 }">標準に乗る</span></div>
-
-<div class="flex items-start justify-center gap-5">
-  <div class="term" style="width: 24rem">
-    <div class="cm"># 権限のルール(Rego)</div>
-    <div>readers(env) := members</div>
-    <div>&nbsp;&nbsp;| env_role("viewer", env.id)</div>
-    <div>&nbsp;&nbsp;| env_role("editor", env.id)</div>
-    <div class="cm mt-1"># 全員の PC で同じ判定になる</div>
-  </div>
-  <div v-click="1" class="flex flex-col gap-2" style="width: 17rem">
-    <div class="card text-left">📦 <b>OCI</b>：コンテナの標準形式<div class="text-base">GitHub・社内レジストリ</div></div>
-    <div class="card text-left">🪣 <b>S3 互換</b><div class="text-base">AWS・MinIO など</div></div>
-    <div class="benefit">どこのインフラにも導入できる</div>
-  </div>
+<div class="flex flex-col items-center gap-3" style="font-size: 1.2rem">
+  <div v-click="1" class="card text-left" style="width: 34rem">⚡ メンバーの出入りが重なっても、速いままにする新しい方式<span class="plan-tag">検証中</span></div>
+  <div v-click="2" class="card text-left" style="width: 34rem">☁️ 操作の記録と監査を備えた「enbuクラウド」（使うかは選べる）<span class="plan-tag">構想</span></div>
 </div>
 
 </EnbuStage>
 
 <!--
-権限のルールは、Kubernetes などでも使われる Rego で書かれていて、全員の PC で同じ判定になります
-[click:1] 置き場所は、コンテナの標準形式である OCI と、S3 互換ストレージ。どこのクラウドでも、社内でも導入できます
+今のenbuでは、メンバーの出入りが重なるほど、手元の計算が少しずつ増えます。
+[click:1] そこで、出入りが何度も重なっても速いままにする新しい方式を、今検証しています。
+[click:2] また、会社で使うときに必要な、操作の記録や監査の仕組みを備えた、enbuクラウドも考えています。
 -->
-
----
-title: §6 壊れにくく作る
-est: 0:05
-clickEst: [5]
-section: 6
-sectionDivider: true
----
-
-<EnbuSection :n="6" />
-
-<!--
-次は、壊れにくくするための工夫です
--->
-
----
-title: サーバーがない＝分散システム
-est: 0:19
-clickEst: [9.739, 19]
-section: 6
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">サーバーがない ＝ <span class="hl" :class="{ on: $clicks >= 1 }">分散システム</span></div>
-
-<div class="flex items-center justify-center gap-6">
-  <div class="card"><div class="big-emoji">🧑‍💻</div>同時に書く</div>
-  <div class="card"><div class="big-emoji">👩‍💻</div>通信が切れる</div>
-  <div class="card"><div class="big-emoji">🧑‍🎓</div>順番が入れ替わる</div>
-  <div class="card" style="border-style: dashed"><div class="big-emoji">📦</div>置くだけ</div>
-</div>
-
-<div v-click="1" class="benefit" style="border-color: #b91c1c; background: #fef2f2; color: #7f1d1d">まれな順番のときだけ起きるバグは、手で試しても見つからない</div>
-
-</EnbuStage>
-
-<!--
-enbu には、順番を決めるサーバーがありません。各 PC が、ばらばらに書き込む分散システムです
-[click:1] 通信が切れた瞬間や同時の書き込みなど、まれな順番のときだけ起きるバグは、とても見つけにくいのです
--->
-
----
-title: DST
-est: 0:29
-clickEst: [6.333, 15.254, 29]
-section: 6
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead"><span class="hl on">決定的シミュレーションテスト</span>（DST）</div>
-
-<div class="flex items-center justify-center gap-4">
-  <EnbuBox icon="🎲" title="乱数の種 42" class="w-36" />
-  <EnbuArrow color="#6b7280" size="3rem" />
-  <EnbuBox v-click="1" icon="💻💻💻" title="本物のアプリ" sub="通信断・クラッシュを注入" class="w-44" />
-  <EnbuArrow v-click="2" color="#6b7280" size="3rem" />
-  <EnbuBox v-click="2" icon="🔁" title="毎回同じ順番" sub="失敗をそのまま再現" tone="good" class="w-44" />
-</div>
-
-<div v-click="2" class="text-center mt-5 text-lg">毎晩 <b>32 × 32 通り</b>の乱数で、何百手も動かす</div>
-
-</EnbuStage>
-
-<!--
-そこで、決定的シミュレーションテスト、DST を入れています
-[click:1] 本物のアプリを、決まった順番で動かす仕組みの上で走らせ、通信断やクラッシュを乱数で起こします
-[click:2] 乱数の種が同じなら、毎回まったく同じ順番になるので、見つけた失敗を何度でも再現できます。これを毎晩、千通り以上回しています
--->
-
----
-title: DST が見つけたバグ
-est: 0:19
-clickEst: [10.707, 19]
-section: 6
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">DST が見つけた、<span class="hl" :class="{ on: $clicks >= 1 }">人では気付けないバグ</span></div>
-
-<div class="flex items-center justify-center gap-5">
-  <div class="card text-left" style="width: 22rem">
-    <div class="font-bold mb-1">🐛 実際にあった例</div>
-    <div>編集がぶつかっている最中にメンバーを外すと、<b class="ng-mark">外したはずの端末の鍵が残っていた</b></div>
-  </div>
-  <div v-click="1" class="stat" style="width: 13rem; border-color: #16a34a"><div class="num" style="color: #15803d">修正済み</div><div>同じ乱数の種で、何度でも再現して直した</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-例えば、編集がぶつかっている最中にメンバーを外すと、外したはずの端末の鍵が残るバグを、DST が見つけました
-[click:1] 手で試すテストでは、まず出会わない順番です。再現できるので、確実に直せました
--->
-
----
-title: 形式検証
-est: 0:26
-clickEst: [6.947, 16.561, 26]
-section: 6
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead">大事な性質は、<span class="hl on">数学的に確かめる</span><span class="sub">形式検証</span></div>
-
-<div class="grid grid-cols-2 gap-4">
-  <div v-click="1" class="card text-left"><div class="font-bold">🔍 Quint + Apalache</div><div class="text-base">メンバー管理の設計を、決まった手数まで全パターン検査。一部は手数に関係なく証明</div></div>
-  <div v-click="1" class="card text-left"><div class="font-bold">🔐 Tamarin</div><div class="text-base">置き場所を攻撃者として、暗号の約束事を証明</div></div>
-</div>
-
-<div v-click="2" class="benefit">外された端末の鍵が全部漏れても、外した後に書いた値は読めない</div>
-
-</EnbuStage>
-
-<!--
-設計の中心部分は、形式検証で、数学的に確かめています
-[click:1] Quint で、メンバー管理の設計を網羅的に検査し、Tamarin で、暗号の約束事を証明しています
-[click:2] 例えば、外された端末の鍵がすべて漏れても、外した後に書いた値は読めないことを証明しました
--->
-
----
-title: AI ネイティブに、守って作る
-est: 0:26
-clickEst: [12.6, 26]
-section: 6
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead">AI と一緒に、<span class="hl" :class="{ on: $clicks >= 1 }">速く、でも守って作る</span></div>
-
-<div class="grid grid-cols-3 gap-4">
-  <div class="stat mx-auto"><div class="num">465</div><div>コミット(2026 年 6 月から。自動更新を除く)</div></div>
-  <div class="stat mx-auto"><div class="num">約半分</div><div>AI と共同で書いたコミット</div></div>
-  <div class="stat mx-auto"><div class="num">1,100+</div><div>自動テスト(Go と画面)</div></div>
-</div>
-
-<div v-click="1" class="benefit">DST・形式検証・CI での AI レビュー。配布物は署名つきで、誰でも同じものを再ビルドして確かめられる</div>
-
-</EnbuStage>
-
-<!--
-開発は AI ネイティブです。6 月からの半年で 465 コミット、その約半分は AI と一緒に書きました
-[click:1] AI が書いたコードこそ、DST や形式検証で確かめます。配布物には署名が付き、誰でも同じものを再ビルドして確かめられます
--->
-
----
-title: §7 ほかとの違い
-est: 0:04
-clickEst: [4]
-section: 7
-sectionDivider: true
----
-
-<EnbuSection :n="7" />
-
-<!--
-ほかのツールと比べてみます
--->
-
----
-title: 比較
-est: 0:26
-clickEst: [10.21, 26]
-section: 7
----
-
-<EnbuStage :zoom="1">
-
-<div class="lead">全部に丸が付くのは、<span class="hl" :class="{ on: $clicks >= 1 }">enbu だけ</span></div>
-
-<table class="cmp">
-  <thead><tr><th scope="col"></th><th scope="col">専用サーバー<br>不要</th><th scope="col">サービス側も<br>中身を読めない</th><th scope="col">署名で巻き戻し<br>を検出</th><th scope="col">保存データまで<br>耐量子</th><th scope="col">初心者向け<br>の画面</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">SOPS / git-crypt</th><td>○</td><td>○</td><td>✗</td><td>△ 一部プラグイン</td><td>✗</td></tr>
-    <tr><th scope="row">1Password</th><td>✗</td><td>○</td><td>△ メンバー記録のみ</td><td>✗ 通信路のみ</td><td>○</td></tr>
-    <tr><th scope="row">Doppler / Infisical</th><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>○</td></tr>
-    <tr><th scope="row">AWS Secrets Manager</th><td>✗</td><td>✗</td><td>✗</td><td>✗ 通信路のみ</td><td>△</td></tr>
-    <tr v-if="$clicks >= 1" class="enbu-choice"><th scope="row">💃 enbu</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-  </tbody>
-</table>
-<div class="src">2026 年 12 月 19 日、各社の公式資料で確認。Infisical はセルフホストでもサーバーが復号する方式</div>
-
-</EnbuStage>
-
-<style>
-.cmp { width: 100%; border-collapse: collapse; background: #fff; font-size: 1rem; line-height: 1.3; }
-.cmp th, .cmp td { padding: 0.45rem 0.5rem; text-align: center; border-bottom: 1px solid #d1d5db; }
-.cmp tbody th { text-align: left; }
-.cmp thead { color: #4b5563; background: #f3f4f6; font-size: 0.9rem; }
-.cmp .enbu-choice { color: #166534; background: #f0fdf4; font-weight: bold; font-size: 1.15rem; }
-</style>
-
-<!--
-代表的なツールと並べると、こうなります。サーバーが要らないもの、中身を読まれないもの、それぞれはあります
-[click:1] 署名付きのメンバー記録は、1Password も今年始めました。でも enbu は、運営のサーバーにさえ頼りません。この表で全部に丸が付くのは、enbu だけでした
--->
-
----
-title: この組み合わせは唯一
-est: 0:26
-clickEst: [12.469, 26]
-section: 7
----
-
-<EnbuStage :zoom="1.2">
-
-<div class="lead">この組み合わせは、<span class="hl" :class="{ on: $clicks >= 1 }">ほかに見当たらない</span></div>
-
-<div class="flex flex-col items-center gap-2 text-xl">
-  <div>🚫🖥️ 専用サーバーなしで、今ある置き場所に</div>
-  <div>⚛️ 量子コンピュータの時代まで見据えて守り</div>
-  <div>🔰 ターミナルを知らない人が、ボタンで使える</div>
-</div>
-
-</EnbuStage>
-
-<!--
-専用サーバーなしで、今ある置き場所を使い、量子コンピュータの時代まで見据えて守る。それを、ターミナルを知らない人がボタンで使える
-[click:1] この組み合わせを持つ製品は、私たちが調べた限り、ほかに見当たりませんでした。enbu は、機密の共有で一線を画す存在を目指しています
--->
-
----
-title: §8 これから
-est: 0:04
-clickEst: [4]
-section: 8
-sectionDivider: true
----
-
-<EnbuSection :n="8" />
-
-<!--
-最後に、これからの話です
--->
-
----
-title: ロードマップ
-est: 0:20
-clickEst: [11.324, 20]
-section: 8
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead">次は、<span class="hl on">1000 人でも軽い enbu</span></div>
-
-<div class="flex flex-col gap-3 items-center">
-  <div class="card text-left" style="width: 36rem">🌳 何千人になっても、メンバーの出入りを軽く<span class="plan-tag">設計中</span></div>
-  <div v-click="1" class="card text-left" style="width: 36rem">👤 Google アカウントなどでの招待<span class="plan-tag">構想</span></div>
-  <div v-click="1" class="card text-left" style="width: 36rem">🎚️ 承認するときに役割を選ぶ<span class="plan-tag">開発中</span></div>
-</div>
-
-</EnbuStage>
-
-<!--
-次は、もっと大きな組織でも、メンバーの出入りが軽いままになる仕組みです。作る前に、設計を数学的に確かめています
-[click:1] あわせて、Google アカウントでの招待や、承認するときに役割を選べる機能も準備しています
--->
-
----
-title: 届けたい相手
-est: 0:16
-clickEst: [8.435, 16]
-section: 8
----
-
-<EnbuStage :zoom="1.15">
-
-<div class="lead">個人から企業まで、<span class="hl" :class="{ on: $clicks >= 1 }">同じ仕組みで広がる</span></div>
-
-<div class="flex items-end justify-center gap-3">
-  <div class="card" style="height: 6rem"><div class="font-bold">🧑‍💻 個人開発</div><div class="text-base">無料・すぐ使える</div></div>
-  <div class="card" style="height: 8rem"><div class="font-bold">🎓 学生・サークル</div><div class="text-base">引き継ぎが楽</div></div>
-  <div class="card" style="height: 10rem"><div class="font-bold">🚀 スタートアップ</div><div class="text-base">席を買わずに<br>チームで</div></div>
-  <div v-click="1" class="card" style="height: 12rem; border-color: #7c3aed"><div class="font-bold">🏢 企業・社外連携</div><div class="text-base">自社の基盤<br>ルール・監査</div></div>
-</div>
-
-</EnbuStage>
-
-<!--
-個人開発から、学生、スタートアップまでは、今の enbu のまま、無料で使えます
-[click:1] その先の企業には、自社の基盤とルールに加えて、監査の仕組みが必要になります
--->
-
----
-title: enbu クラウド
-est: 0:29
-clickEst: [9.403, 17.86, 29]
-section: 8
----
-
-<EnbuStage :zoom="1.1">
-
-<div class="lead">ソフトは無料のまま。<span class="hl" :class="{ on: $clicks >= 1 }">企業の安心はサービスで</span><span class="plan-tag">構想</span></div>
-
-<div class="flex items-stretch justify-center gap-5">
-  <div class="card text-left" style="width: 17rem">
-    <div class="font-bold text-xl mb-2">💃 enbu（OSS）</div>
-    <div>🆓 無料</div>
-    <div>📦 自分の置き場所</div>
-    <div class="ng-mark">✗ 誰がいつ取り出したかの記録はない</div>
-  </div>
-  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #7c3aed; background: #f5f3ff">
-    <div class="font-bold text-xl mb-2">☁️ enbu クラウド</div>
-    <div>📦 置き場所の提供</div>
-    <div>📝 監査ログ・追跡</div>
-    <div>🏢 シングルサインオン・サポート</div>
-  </div>
-</div>
-
-<div v-click="2" class="benefit">中身は暗号文のまま。運営側も読めない</div>
-
-</EnbuStage>
-
-<!--
-enbu だけでは、誰がいつ値を取り出したかの記録が残りません。企業にとっては、ここが課題です
-[click:1] そこで、置き場所と監査ログ、シングルサインオンをまとめた、enbu クラウドを構想しています
-[click:2] 中身は暗号文のままなので、運営側も読めません。ソフトは無料のまま、企業の安心をサービスとして届けます
--->
-
 ---
 title: まとめ
-est: 0:23
-clickEst: [8.306, 23]
-section: 8
+est: 0:27
+clickEst: [2.158, 8.289, 15.646, 23.567, 27]
+section: 5
 ---
 
 <EnbuStage :zoom="1.2">
 
-<div class="lead">あらゆる機密を、<span class="hl" :class="{ on: $clicks >= 1 }">簡単・便利・安全に</span></div>
+<div class="lead">enbu：機密情報を、安全に、手間なく共有する</div>
 
-<div class="grid grid-cols-3 gap-4">
-  <div class="card"><div class="big-emoji">🔰</div><div class="font-bold">簡単</div><div class="text-base">GitHub アカウントとボタンだけ</div></div>
-  <div class="card"><div class="big-emoji">📦</div><div class="font-bold">便利</div><div class="text-base">今ある置き場所で、どんなファイルも</div></div>
-  <div class="card"><div class="big-emoji">🛡️</div><div class="font-bold">安全</div><div class="text-base">標準技術・耐量子・TPM・検証</div></div>
+<div class="flex flex-col items-center gap-2 text-xl">
+  <div v-click="1">📶 機密情報は、誰の身の回りにもある</div>
+  <div v-click="2">⚖️ 今の方法は、手軽さ・費用・安全さのどれかをあきらめている</div>
+  <div v-click="3" class="font-bold">💃 enbuは、標準の技術を組み合わせて、3つを同時に満たす</div>
+  <div v-click="3" class="text-lg">合鍵はPCの中だけ・専用のサーバーなし・コマンドなしでも使える・1,000人で動く</div>
 </div>
 
 </EnbuStage>
 
 <!--
-enbu は、あらゆる機密を、簡単に、便利に、安全にやり取りするためのツールです
-[click:1] 人が頑張らなくても漏れない共有を、標準技術と検証で支えています。機密のやり取りを、enbu で当たり前に安全にしていきます。ご清聴ありがとうございました
+まとめです。
+[click:1] 機密情報は、開発者だけでなく、誰の身の回りにもあります。
+[click:2] 今の共有の方法は、手軽さ、費用、安全さのどれかをあきらめています。
+[click:3] enbuは、広く使われている標準の技術を組み合わせて、この3つを同時に満たします。
+ご清聴ありがとうございました。
 -->

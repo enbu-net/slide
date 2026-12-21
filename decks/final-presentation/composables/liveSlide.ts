@@ -34,7 +34,7 @@ export function parseComments(note: string | undefined | null): Comment[] {
       : m?.[2] != null
         ? prev + Number(m[2])
         : prev + 1
-    comments.push({ click: Math.max(click, 0), text: m ? line.slice(m[0].length) : line })
+    comments.push({ click: Math.max(click, 0), text: shownText(m ? line.slice(m[0].length) : line) })
     prev = Math.max(click, 0)
   }
   return comments
@@ -59,4 +59,12 @@ export function useLiveSlide(no: MaybeRef<number>) {
   // 本番ビルドには生のノートが残らないので、setup/preparser.ts が frontmatter に写した biimNote を使う
   const comments = computed(() => parseComments(info.value?.note || meta.value?.note || frontmatter.value.biimNote))
   return { title, comments, frontmatter }
+}
+
+/**
+ * 字幕に出す文。{表示|読み} と書いた所は、字幕には「表示」を出し、音声は「読み」で読む
+ * (読み上げは scripts/final-presentation-voice.py が「読み」の側を使う)
+ */
+export function shownText(line: string) {
+  return line.replace(/\{([^{}|]+)\|([^{}]+)\}/g, '$1')
 }
