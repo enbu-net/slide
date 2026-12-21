@@ -58,7 +58,8 @@ const state = computed(() => {
   }
 })
 
-watch(() => state.value.enabled && state.value.auto, held => { autoStartHeld.value = held }, { immediate: true })
+// 発表者ビューと印刷では読み上げが動かないので、タイマーの自動開始は止めない
+watch(() => state.value.enabled && state.value.auto && !isPresenter.value && !isPrintMode.value, held => { autoStartHeld.value = held }, { immediate: true })
 
 watch([currentPage, clicks], ([page, click], [previousPage, previousClick]) => {
   voice.moved(page < previousPage || (page === previousPage && click < previousClick))
@@ -102,6 +103,8 @@ onBeforeUnmount(() => {
 <template>
   <!-- 再生・一時停止の表示は出さない。ブラウザーが音声の再生を止めたときだけ、再開のボタンを出す -->
   <button v-if="state.blocked" class="biim-voice start" @click="voice.play()">▶ 読み上げを始める</button>
+  <!-- キーボードのない端末向け。始める前だけ、字幕の吹き出しをタップしても始まる(見た目には何も出さない) -->
+  <button v-else-if="state.waitingForStart" class="biim-voice-tap" aria-label="読み上げを始める" @click="voice.start()" />
 </template>
 
 <style scoped>
@@ -111,6 +114,14 @@ onBeforeUnmount(() => {
   bottom: 0.2rem;
   font-size: 0.9rem;
   opacity: 0.7;
+}
+.biim-voice-tap {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
 }
 .biim-voice.start {
   padding: 0.1rem 0.6rem;

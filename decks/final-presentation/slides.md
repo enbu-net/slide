@@ -61,7 +61,7 @@ section: 1
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">知られたら困る情報は、<span class="hl" :class="{ on: $clicks >= 4 }">誰の身の回りにもある</span></div>
+<div class="lead">知られたら困る情報は、<span class="hl on">誰の身の回りにもある</span></div>
 
 <div class="grid grid-cols-4 gap-4">
   <div class="card"><div class="big-emoji">📶</div><div class="font-bold mt-1">家のWi-Fiの<br>パスワード</div></div>
@@ -70,7 +70,7 @@ section: 1
   <div class="card"><div class="big-emoji">📇</div><div class="font-bold mt-1">取引先の<br>名簿</div></div>
 </div>
 
-<div v-click="4" class="benefit">関係のない人には見せない。でも、家族や同僚とは共有する</div>
+<div class="benefit">関係のない人には見せない。でも、家族や同僚とは共有する</div>
 
 </EnbuStage>
 
@@ -91,22 +91,22 @@ section: 1
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">共有のしかたは、<span class="hl" :class="{ on: $clicks >= 2 }">人まかせ</span></div>
+<div class="lead">共有のしかたは、<span class="hl on">人まかせ</span></div>
 
 <div class="flex items-stretch justify-center gap-5">
-  <div v-click="1" class="stat" style="width: 17rem">
+  <div class="stat" style="width: 17rem">
     <div class="num">13%</div>
     <div>パスワード管理ツールで共有している人の割合</div>
     <div class="src">Bitwarden、6か国2,300人超の調査（2025年）。若い世代はメッセージで25%、スクリーンショットで19%</div>
   </div>
-  <div v-click="2" class="stat" style="width: 17rem">
+  <div class="stat" style="width: 17rem">
     <div class="num">35.5%</div>
     <div>過去5年に、営業秘密の漏えい（疑いを含む）を認識した企業の割合</div>
     <div class="src">IPA「企業における営業秘密管理に関する実態調査2024」</div>
   </div>
 </div>
 
-<div v-click="2" class="benefit" style="border-color: #b91c1c; background: #fef2f2; color: #991b1b">漏えいの経路の上位：外部からの攻撃36.6%、社内のルールが守られていない32.6%</div>
+<div class="benefit" style="border-color: #b91c1c; background: #fef2f2; color: #991b1b">漏えいの経路の上位：外部からの攻撃36.6%、社内のルールが守られていない32.6%</div>
 
 </EnbuStage>
 
@@ -128,7 +128,7 @@ section: 1
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">開発では、機密情報を<span class="hl" :class="{ on: $clicks >= 3 }">設定ファイルにまとめる</span></div>
+<div class="lead">開発では、機密情報を<span class="hl on">設定ファイルにまとめる</span></div>
 
 <div class="flex items-center justify-center gap-6">
   <div class="flex flex-col gap-2" style="width: 15rem">
@@ -136,7 +136,7 @@ section: 1
     <div class="card text-left">🗄️ データベースのパスワード</div>
     <div class="card text-left">📜 サーバーの証明書の鍵</div>
   </div>
-  <div v-click="3">
+  <div>
     <AppWindow title=".env" icon="📄" width="22rem">
       <div class="env"><span class="k">DATABASE_URL</span>=postgres://app:<b>p4ss…</b>@db</div>
       <div class="env"><span class="k">STRIPE_KEY</span>=<b>sk_live_9x2f…</b></div>
@@ -193,8 +193,8 @@ section: 2
     <div class="msg"><b>新人</b>ありがとうございます！</div>
   </div>
   <div class="flex flex-col gap-3" style="width: 17rem">
-    <div v-click="1" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>すぐ送れて、追加の費用がない</div></div>
-    <div v-click="2" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>有料プランは、標準の設定でメッセージを残し続ける</div><div class="text-base">残っている限り、不正にログインされたら読まれる。2024年、盗まれたログイン情報でディズニーのSlackに入られ、約1.1TBが持ち出された</div></div>
+    <div class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>すぐ送れて、追加の費用がない</div></div>
+    <div class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>有料プランは、標準の設定でメッセージを残し続ける</div><div class="text-base">残っている限り、不正にログインされたら読まれる。2024年、盗まれたログイン情報でディズニーのSlackに入られ、約1.1TBが持ち出された</div></div>
   </div>
 </div>
 
@@ -228,12 +228,12 @@ section: 2
     <div class="diff add">+ MAIL_API_KEY=mk_7Qa1…</div>
   </AppWindow>
   <div class="flex flex-col gap-3">
-    <div v-click="3" class="stat" style="width: 18rem">
+    <div class="stat" style="width: 18rem">
       <div class="num">2,865万件</div>
       <div>2025年に、GitHubの公開コードで新しく見つかった機密情報（前年比34%増）</div>
       <div class="src">GitGuardian「The State of Secrets Sprawl 2026」</div>
     </div>
-    <div v-click="5" class="stat" style="width: 18rem">
+    <div class="stat" style="width: 18rem">
       <div class="num">約5年間</div>
       <div>トヨタのサービスのアクセスキーが、GitHubで誰でも見られる状態だった。約30万件のメールアドレスなどが漏れた可能性</div>
       <div class="src">トヨタ自動車の発表（2022年10月7日）</div>
@@ -265,15 +265,15 @@ section: 2
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">漏れた機密情報の多くは、<span class="hl" :class="{ on: $clicks >= 1 }">漏れたあとも使える</span></div>
+<div class="lead">漏れた機密情報の多くは、<span class="hl on">漏れたあとも使える</span></div>
 
 <div class="flex items-stretch justify-center gap-5">
-  <div v-click="1" class="stat" style="width: 17rem">
+  <div class="stat" style="width: 17rem">
     <div class="num">64%</div>
     <div>2022年に使えると確かめられた機密情報のうち、2026年1月にもまだ使えたもの</div>
     <div class="src">GitGuardian「The State of Secrets Sprawl 2026」</div>
   </div>
-  <div v-click="2" class="stat" style="width: 17rem">
+  <div class="stat" style="width: 17rem">
     <div class="num">22%</div>
     <div>不正侵入のきっかけで最も多い「ログイン情報などの悪用」の割合</div>
     <div class="src">Verizon「2025 Data Breach Investigations Report」</div>
@@ -309,8 +309,8 @@ section: 2
     <div><span class="ps">$</span> sops updatekeys .env.enc</div>
   </div>
   <div class="flex flex-col gap-3" style="width: 17rem">
-    <div v-click="3" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>無料で、専用のサーバーが要らない</div></div>
-    <div v-click="4" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>合鍵を配るのも、抜けた人を外すのも手作業</div><div class="text-base">コマンドを使えるエンジニア向け</div></div>
+    <div class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>無料で、専用のサーバーが要らない</div></div>
+    <div class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>合鍵を配るのも、抜けた人を外すのも手作業</div><div class="text-base">コマンドを使えるエンジニア向け</div></div>
   </div>
 </div>
 
@@ -345,8 +345,8 @@ section: 2
     <div class="ui-row"><span>🧑‍🎓 インターン3人</span><span class="ui-tag">追加の契約が要ることも</span></div>
   </AppWindow>
   <div class="flex flex-col gap-3" style="width: 17rem">
-    <div v-click="1" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>画面が分かりやすく、エンジニアでなくても使える</div></div>
-    <div v-click="2" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>1人ごとの月額料金</div><div class="text-base">1Passwordのビジネス向けは、1人あたり月8.99ドル</div></div>
+    <div class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>画面が分かりやすく、エンジニアでなくても使える</div></div>
+    <div class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>1人ごとの月額料金</div><div class="text-base">1Passwordのビジネス向けは、1人あたり月8.99ドル</div></div>
   </div>
 </div>
 
@@ -379,8 +379,8 @@ section: 2
     <div class="ui-muted mt-1">値はサービスの運営会社のサーバーに保管</div>
   </AppWindow>
   <div class="flex flex-col gap-3" style="width: 17rem">
-    <div v-click="2" class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>権限の管理や操作の記録など、機能が充実</div></div>
-    <div v-click="3" class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>月額の費用がかかり、運営会社を信頼する前提</div><div class="text-base">Dopplerのチーム向けは、1人あたり月21ドル</div></div>
+    <div class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>権限の管理や操作の記録など、機能が充実</div></div>
+    <div class="card text-left" style="border-color: #dc2626"><span class="ng-mark">悪い点</span><div>月額の費用がかかり、運営会社を信頼する前提</div><div class="text-base">Dopplerのチーム向けは、1人あたり月21ドル</div></div>
   </div>
 </div>
 
@@ -405,7 +405,7 @@ section: 2
 
 <EnbuStage :zoom="1">
 
-<div class="lead">どの方法も、<span class="hl" :class="{ on: $clicks >= 2 }">どこかをあきらめている</span></div>
+<div class="lead">どの方法も、<span class="hl on">どこかをあきらめている</span></div>
 
 <table class="cmp">
   <thead><tr><th scope="col"></th><th scope="col">誰でも<br>使える画面</th><th scope="col">1人ごとの<br>月額なし</th><th scope="col">運営会社にも<br>中身が見えない</th><th scope="col">抜けた人に<br>新しい値が届かない</th><th scope="col">量子コンピューター<br>への備え</th></tr></thead>
@@ -459,14 +459,14 @@ section: 3
 
 <EnbuStage :zoom="1.2">
 
-<div class="lead">鍵のかかった共有フォルダ。<br><span class="hl" :class="{ on: $clicks >= 1 }">合鍵はメンバーのPCの中だけ</span></div>
+<div class="lead">鍵のかかった共有フォルダ。<br><span class="hl on">合鍵はメンバーのPCの中だけ</span></div>
 
 <div class="flex items-center justify-center gap-6">
   <div class="text-center"><div class="big-emoji">🧑‍💻</div><div>🔑</div></div>
   <div class="text-center"><div class="big-emoji">👩‍💻</div><div>🔑</div></div>
   <EnbuBox icon="📁🔒" title="共有フォルダ" sub="中身は暗号文" tone="accent" class="w-44" />
   <div class="text-center"><div class="big-emoji">🧑‍🎓</div><div>🔑</div></div>
-  <div v-click="1" class="text-center"><div class="big-emoji">🏢</div><div class="text-base">預ける会社も<br>enbuを作る私たちも<br><b class="ng-mark">中身は見えない</b></div></div>
+  <div class="text-center"><div class="big-emoji">🏢</div><div class="text-base">預ける会社も<br>enbuを作る私たちも<br><b class="ng-mark">中身は見えない</b></div></div>
 </div>
 
 </EnbuStage>
@@ -494,13 +494,13 @@ section: 3
     <div class="overview-app">💃 enbu <small>暗号化して電子署名</small></div>
   </div>
   <EnbuArrow label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
-  <div v-click="3" class="overview-store">
+  <div class="overview-store">
     <div class="font-bold text-lg">☁️ 今ある置き場所</div>
     <div class="text-base mt-2">GitHubのパッケージ置き場<br>S3・社内の置き場所</div>
     <div class="text-base font-bold mt-1">暗号文だけを保管</div>
   </div>
-  <EnbuArrow v-click="5" label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
-  <div v-click="5" class="overview-pc">
+  <EnbuArrow label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
+  <div class="overview-pc">
     <div class="font-bold text-lg">👩‍💻 BobさんのPC</div>
     <div class="overview-app">💃 enbu <small>署名を確かめて取り出す</small></div>
     <div class="overview-file">📄 最新の値</div>
@@ -535,13 +535,13 @@ section: 3
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">エンジニアから、<span class="hl" :class="{ on: $clicks >= 4 }">1,000人の会社まで</span></div>
+<div class="lead">エンジニアから、<span class="hl on">1,000人の会社まで</span></div>
 
 <div class="grid grid-cols-4 gap-3">
   <div class="card"><div class="big-emoji">🔰</div><div class="font-bold">はじめての人</div><div class="text-base">GitHubのアカウントだけ</div></div>
   <div class="card"><div class="big-emoji">🎓</div><div class="font-bold">大学のサークル</div><div class="text-base">代替わりしても引き継げる</div></div>
   <div class="card"><div class="big-emoji">🏢</div><div class="font-bold">1,000人の会社</div><div class="text-base">部署ごとに見せる範囲を分ける</div></div>
-  <div v-click="4" class="card" style="border-color: #16a34a"><div class="big-emoji">🤝</div><div class="font-bold">社外の協力者</div><div class="text-base">必要な値だけを渡す</div></div>
+  <div class="card" style="border-color: #16a34a"><div class="big-emoji">🤝</div><div class="font-bold">社外の協力者</div><div class="text-base">必要な値だけを渡す</div></div>
 </div>
 
 </EnbuStage>
@@ -562,25 +562,25 @@ section: 3
 
 <EnbuStage :zoom="1.05">
 
-<div class="lead">🔰 必要なのは、<span class="hl" :class="{ on: $clicks >= 2 }">GitHubのアカウントだけ</span></div>
+<div class="lead">🔰 必要なのは、<span class="hl on">GitHubのアカウントだけ</span></div>
 
 <div class="flex items-start justify-center gap-5">
   <EnbuWindow width="27rem">
     <div class="ui-muted mb-1">チームの秘密のファイル（.env や証明書など）をエンドツーエンド暗号化で共有します。</div>
     <div class="font-bold mb-1">使い始めの流れ</div>
-    <div class="ui-step" :class="$clicks >= 2 ? 'done' : 'now'"><span class="n">1</span>GitHub にサインイン</div>
-    <div class="ui-step" :class="$clicks >= 3 ? 'done' : $clicks >= 2 ? 'now' : ''"><span class="n">2</span>プロジェクトのフォルダを開く</div>
-    <div class="ui-step" :class="$clicks >= 3 ? 'now' : ''"><span class="n">3</span>ワークスペースを作る、または参加する</div>
+    <div class="ui-step done"><span class="n">1</span>GitHub にサインイン</div>
+    <div class="ui-step done"><span class="n">2</span>プロジェクトのフォルダを開く</div>
+    <div class="ui-step now"><span class="n">3</span>ワークスペースを作る、または参加する</div>
     <div class="ui-step"><span class="n">4</span>承認してもらう</div>
     <div class="mt-2 text-right"><span class="ui-btn primary">はじめる</span></div>
   </EnbuWindow>
   <div class="flex flex-col gap-3" style="width: 15rem">
-    <EnbuWindow v-click="2" title="GitHub にサインイン" width="15rem">
+    <EnbuWindow title="GitHub にサインイン" width="15rem">
       <div class="ui-muted">github.com/login/device で次のコードを入力してください</div>
       <div class="ui-code my-1">WDJB-MJHT</div>
       <span class="ui-btn">コードをコピー</span> <span class="ui-btn primary">ブラウザで開く</span>
     </EnbuWindow>
-    <EnbuWindow v-click="3" title="保存先" width="15rem">
+    <EnbuWindow title="保存先" width="15rem">
       <div class="ui-muted">GitHub のパッケージ置き場（GHCR）を提案</div>
       <div class="mt-1 text-right"><span class="ui-btn primary">ワークスペースを作成</span></div>
     </EnbuWindow>
@@ -614,7 +614,7 @@ section: 3
     <div class="ui-row"><span>📜 certs/server.pem</span><span class="ui-tag ok">この端末で変更なし</span></div>
     <div class="flex flex-wrap gap-2 mt-2"><span class="ui-btn">追跡を開始</span><span class="ui-btn primary pressed">変更を送信</span><span class="ui-btn">この端末に保存</span></div>
   </EnbuWindow>
-  <EnbuWindow v-click="1" title=".env の変数を編集" width="19rem">
+  <EnbuWindow title=".env の変数を編集" width="19rem">
     <div class="ui-row"><code>DATABASE_URL</code><span>●●●●●●●● 👁</span></div>
     <div class="ui-row"><code>STRIPE_KEY</code><span>●●●●●●●● 👁</span></div>
     <div class="mt-2"><span class="ui-btn">変数を追加</span></div>
@@ -636,22 +636,22 @@ section: 3
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">🔰 仲間は、<span class="hl" :class="{ on: $clicks >= 1 }">確かめてから承認</span></div>
+<div class="lead">🔰 仲間は、<span class="hl on">確かめてから承認</span></div>
 
 <div class="flex items-center justify-center gap-4">
   <EnbuWindow title="新しい端末で参加しますか？" width="16rem">
     <div class="ui-muted">参加申請を管理者に送ります</div>
     <div class="mt-1"><span class="ui-btn primary">参加申請を作成</span></div>
       </EnbuWindow>
-  <div v-click="1" class="text-center"><div class="big-emoji">📞</div><div class="text-base font-bold">相手のPCのIDを<br>電話や対面で確認</div></div>
-  <EnbuWindow v-click="1" title="チームの端末を追加" width="16rem">
+  <div class="text-center"><div class="big-emoji">📞</div><div class="text-base font-bold">相手のPCのIDを<br>電話や対面で確認</div></div>
+  <EnbuWindow title="チームの端末を追加" width="16rem">
     <div class="ui-muted">別の経路で確認した端末 ID</div>
     <div class="ui-row"><code>sha384:7f2c…e91a</code></div>
     <div class="mt-2 text-right"><span class="ui-btn primary">この端末を承認</span></div>
   </EnbuWindow>
 </div>
 
-<div v-click="2" class="benefit">コマンドは1回も打っていない。なりすましを防げる</div>
+<div class="benefit">コマンドは1回も打っていない。なりすましを防げる</div>
 
 </EnbuStage>
 
@@ -669,14 +669,14 @@ section: 3
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">エンジニアは、<span class="hl" :class="{ on: $clicks >= 1 }">ファイルを書かずに使える</span></div>
+<div class="lead">エンジニアは、<span class="hl on">ファイルを書かずに使える</span></div>
 
 <div class="flex flex-col items-center gap-4">
-  <div v-click="1" class="term" style="width: 35rem">
+  <div class="term" style="width: 35rem">
     <div><span class="ps">$</span> enbu run -- npm start</div>
     <div class="cm"># 値をファイルに書かず、アプリに直接渡して起動する</div>
   </div>
-  <div v-click="3" class="card text-left" style="width: 35rem; border-color: #16a34a">🤖 AIに作業を任せるときも、許可した変数だけを渡す<div class="text-base">AIとのやり取りに値が出ても、自動で伏せ字にする</div></div>
+  <div class="card text-left" style="width: 35rem; border-color: #16a34a">🤖 AIに作業を任せるときも、許可した変数だけを渡す<div class="text-base">AIとのやり取りに値が出ても、自動で伏せ字にする</div></div>
 </div>
 
 </EnbuStage>
@@ -697,15 +697,15 @@ section: 3
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">2人が同時に変えても、<span class="hl" :class="{ on: $clicks >= 1 }">消えない</span></div>
+<div class="lead">2人が同時に変えても、<span class="hl on">消えない</span></div>
 
 <div class="flex items-center justify-center gap-4">
   <div class="flex flex-col gap-2">
     <div class="card text-left">🧑‍💻 Aliceさん：<code>DB_URL</code>を変更</div>
     <div class="card text-left">👩‍💻 Bobさん：<code>MAIL_KEY</code>を追加</div>
   </div>
-  <EnbuArrow v-click="1" label="変数ごとにまとめる" color="#16a34a" size="4rem" />
-  <div v-click="1" class="card text-left" style="border-color: #16a34a">
+  <EnbuArrow label="変数ごとにまとめる" color="#16a34a" size="4rem" />
+  <div class="card text-left" style="border-color: #16a34a">
     <div><code>DB_URL</code>=新しい値 ✅</div>
     <div><code>MAIL_KEY</code>=追加した値 ✅</div>
     <div class="text-base mt-1">同じ変数がぶつかったら、両方を残して選ぶ</div>
@@ -728,12 +728,12 @@ section: 3
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">外したPCには、<span class="hl" :class="{ on: $clicks >= 1 }">新しい値が届かない</span></div>
+<div class="lead">外したPCには、<span class="hl on">新しい値が届かない</span></div>
 
 <div class="flex items-center justify-center gap-5">
   <div class="card" style="width: 15rem"><div class="big-emoji">👋💻</div><div class="font-bold">メンバーが抜けた<br>PCをなくした</div></div>
-  <EnbuArrow v-click="1" label="PCを外す" color="#dc2626" size="4rem" />
-  <div v-click="1" class="card text-left" style="width: 17rem; border-color: #16a34a">🔑 合鍵を新しくして暗号化し直す<div class="text-base">外したあとに変えた値は、そのPCでは読めない。外す前に見られた値は変えておく</div></div>
+  <EnbuArrow label="PCを外す" color="#dc2626" size="4rem" />
+  <div class="card text-left" style="width: 17rem; border-color: #16a34a">🔑 合鍵を新しくして暗号化し直す<div class="text-base">外したあとに変えた値は、そのPCでは読めない。外す前に見られた値は変えておく</div></div>
 </div>
 
 </EnbuStage>
@@ -752,18 +752,18 @@ section: 3
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">1,000人のチームでも、<span class="hl" :class="{ on: $clicks >= 1 }">動く</span></div>
+<div class="lead">1,000人のチームでも、<span class="hl on">動く</span></div>
 
 <div class="flex items-stretch justify-center gap-4">
-  <div v-click="1" class="stat" style="width: 15rem">
+  <div class="stat" style="width: 15rem">
     <div class="num">毎晩</div>
     <div>1,000人のチームを作って、主な操作がそれぞれ1分以内に終わるかを自動テストで確認</div>
   </div>
-  <div v-click="2" class="stat" style="width: 15rem">
+  <div class="stat" style="width: 15rem">
     <div class="num">0.3秒</div>
     <div>1,000人のチームで値を読み出す時間。通信量は約20KBで、10人でも2,000人でも同じ</div>
   </div>
-  <div v-click="2" class="stat" style="width: 15rem">
+  <div class="stat" style="width: 15rem">
     <div class="num">1.4秒</div>
     <div>1,000人のチームで、メンバーを1人追加する時間</div>
   </div>
@@ -802,12 +802,12 @@ section: 4
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">合鍵は、<span class="hl" :class="{ on: $clicks >= 2 }">PCのセキュリティチップで守る</span></div>
+<div class="lead">合鍵は、<span class="hl on">PCのセキュリティチップで守る</span></div>
 
 <div class="flex items-center justify-center gap-5">
   <div class="card" style="width: 14rem"><div class="big-emoji">🪟🐧</div><div class="font-bold">TPM</div><div class="text-base">WindowsやLinuxのPC</div></div>
   <div class="card" style="width: 14rem"><div class="big-emoji">🍎</div><div class="font-bold">Secure Enclave</div><div class="text-base">Mac</div></div>
-  <div v-click="2" class="card text-left" style="width: 16rem; border-color: #16a34a">🔑 合鍵を開けるPCごとの鍵は、チップの外に出ない<div class="text-base">PCからファイルを盗まれても、合鍵は使えない</div></div>
+  <div class="card text-left" style="width: 16rem; border-color: #16a34a">🔑 合鍵を開けるPCごとの鍵は、チップの外に出ない<div class="text-base">PCからファイルを盗まれても、合鍵は使えない</div></div>
 </div>
 
 <div class="src">Microsoft「Trusted Platform Module Technology Overview」、Apple「プラットフォームセキュリティガイド」</div>
@@ -829,12 +829,12 @@ section: 4
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">量子コンピューターにも、<span class="hl" :class="{ on: $clicks >= 3 }">今から備える</span></div>
+<div class="lead">量子コンピューターにも、<span class="hl on">今から備える</span></div>
 
 <div class="flex items-center justify-center gap-5">
   <div class="card" style="width: 15rem"><div class="big-emoji">📥⏳⚛️</div><div class="font-bold">今集めて、将来解読する</div><div class="text-base">保存された暗号文が狙われる</div></div>
-  <div v-click="1" class="stat" style="width: 15rem"><div class="num">2035年</div><div>米国NISTが示した、今の主な暗号を切り替える期限（一部は2030年から非推奨）</div></div>
-  <div v-click="3" class="card" style="width: 15rem; border-color: #16a34a"><div class="big-emoji">🔒🔒</div><div class="font-bold">enbuは二重にかける</div><div class="text-base">今の暗号と、新しい耐量子暗号（FIPS 203・204）</div></div>
+  <div class="stat" style="width: 15rem"><div class="num">2035年</div><div>米国NISTが示した、今の主な暗号を切り替える期限（一部は2030年から非推奨）</div></div>
+  <div class="card" style="width: 15rem; border-color: #16a34a"><div class="big-emoji">🔒🔒</div><div class="font-bold">enbuは二重にかける</div><div class="text-base">今の暗号と、新しい耐量子暗号（FIPS 203・204）</div></div>
 </div>
 
 <div class="src">NIST IR 8547「Transition to Post-Quantum Cryptography Standards」（2026年10月）</div>
@@ -857,7 +857,7 @@ section: 4
 
 <EnbuStage :zoom="1.05">
 
-<div class="lead">ルールも置き場所も、<span class="hl" :class="{ on: $clicks >= 3 }">広く使われている標準に合わせる</span></div>
+<div class="lead">ルールも置き場所も、<span class="hl on">広く使われている標準に合わせる</span></div>
 
 <div class="flex items-start justify-center gap-5">
   <div class="rego" style="width: 30rem">
@@ -872,7 +872,7 @@ reads(device, env) if device in readers(env)
 ```
 
   </div>
-  <div v-click="3" class="flex flex-col gap-2" style="width: 15rem">
+  <div class="flex flex-col gap-2" style="width: 15rem">
     <div class="card text-left">📦 <b>OCI</b><div class="text-base">ソフトウェアを配る置き場所の標準</div></div>
     <div class="card text-left">🪣 <b>S3</b><div class="text-base">AWSなどのファイル置き場</div></div>
   </div>
@@ -902,12 +902,12 @@ section: 4
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">たくさんのPCがばらばらに動いても、<span class="hl" :class="{ on: $clicks >= 5 }">壊れにくい</span></div>
+<div class="lead">たくさんのPCがばらばらに動いても、<span class="hl on">壊れにくい</span></div>
 
 <div class="flex items-stretch justify-center gap-4">
-  <div v-click="1" class="card text-left" style="width: 16rem">📐 <b>形式検証</b><div class="text-base">起こりうる場合を、数学的に調べる</div><div class="text-base">AWSも自社のデータベースのバグを見つけた方法</div></div>
-  <div v-click="3" class="card text-left" style="width: 16rem">🎲 <b>決定的シミュレーションテスト</b><div class="text-base">通信の遅れや順番の入れ替わりを、毎晩1,024通り試す</div><div class="text-base">FoundationDBなどで使われてきた方法</div></div>
-  <div v-click="5" class="card text-left" style="width: 16rem; border-color: #16a34a">🐛 <b>見つけて直したバグ</b><div class="text-base">同時に書き換えたとき、外したPCの鍵が残ってしまう</div></div>
+  <div class="card text-left" style="width: 16rem">📐 <b>形式検証</b><div class="text-base">起こりうる場合を、数学的に調べる</div><div class="text-base">AWSも自社のデータベースのバグを見つけた方法</div></div>
+  <div class="card text-left" style="width: 16rem">🎲 <b>決定的シミュレーションテスト</b><div class="text-base">通信の遅れや順番の入れ替わりを、毎晩1,024通り試す</div><div class="text-base">FoundationDBなどで使われてきた方法</div></div>
+  <div class="card text-left" style="width: 16rem; border-color: #16a34a">🐛 <b>見つけて直したバグ</b><div class="text-base">同時に書き換えたとき、外したPCの鍵が残ってしまう</div></div>
 </div>
 
 <div class="src">Newcombeら「How Amazon Web Services Uses Formal Methods」（CACM 2015）、FoundationDB「Simulation and Testing」</div>
@@ -944,11 +944,11 @@ section: 5
 
 <EnbuStage :zoom="1.15">
 
-<div class="lead">会社で使うための機能を、<span class="hl" :class="{ on: $clicks >= 2 }">足していく</span></div>
+<div class="lead">会社で使うための機能を、<span class="hl on">足していく</span></div>
 
 <div class="flex flex-col items-center gap-3" style="font-size: 1.2rem">
-  <div v-click="1" class="card text-left" style="width: 34rem">⚡ メンバーの出入りが重なっても、速いままにする新しい方式<span class="plan-tag">検証中</span></div>
-  <div v-click="2" class="card text-left" style="width: 34rem">☁️ 操作の記録と監査を備えた「enbuクラウド」（使うかは選べる）<span class="plan-tag">構想</span></div>
+  <div class="card text-left" style="width: 34rem">⚡ メンバーの出入りが重なっても、速いままにする新しい方式<span class="plan-tag">検証中</span></div>
+  <div class="card text-left" style="width: 34rem">☁️ 操作の記録と監査を備えた「enbuクラウド」（使うかは選べる）<span class="plan-tag">構想</span></div>
 </div>
 
 </EnbuStage>
@@ -970,10 +970,10 @@ section: 5
 <div class="lead">enbu：機密情報を、安全に、手間なく共有する</div>
 
 <div class="flex flex-col items-center gap-2 text-xl">
-  <div v-click="1">📶 機密情報は、誰の身の回りにもある</div>
-  <div v-click="2">⚖️ 今の方法は、手軽さ・費用・安全さのどれかをあきらめている</div>
-  <div v-click="3" class="font-bold">💃 enbuは、標準の技術を組み合わせて、3つを同時に満たす</div>
-  <div v-click="3" class="text-lg">合鍵はPCの中だけ・専用のサーバーなし・コマンドなしでも使える・1,000人で動く</div>
+  <div>📶 機密情報は、誰の身の回りにもある</div>
+  <div>⚖️ 今の方法は、手軽さ・費用・安全さのどれかをあきらめている</div>
+  <div class="font-bold">💃 enbuは、標準の技術を組み合わせて、3つを同時に満たす</div>
+  <div class="text-lg">合鍵はPCの中だけ・専用のサーバーなし・コマンドなしでも使える・1,000人で動く</div>
 </div>
 
 </EnbuStage>

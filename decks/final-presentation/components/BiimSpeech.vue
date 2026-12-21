@@ -18,6 +18,7 @@
   min-height: 0;
 }
 .biim-speech > .biim-speech-body {
+  position: relative; /* 始める前のタップ領域(BiimVoice)を吹き出しの中に重ねる */
   height: 100%;
   padding: 0.3rem 1rem; /* 下段は低いので、余白を詰めて文字の領域を広げる */
 }
