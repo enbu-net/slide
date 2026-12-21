@@ -137,7 +137,7 @@ section: 1
     <div class="card text-left">📜 サーバーの証明書の鍵</div>
   </div>
   <div>
-    <AppWindow title=".env" icon="📄" width="22rem">
+    <AppWindow title=".env" icon="📄" width="24rem">
       <div class="env"><span class="k">DATABASE_URL</span>=postgres://app:<b>p4ss…</b>@db</div>
       <div class="env"><span class="k">STRIPE_KEY</span>=<b>sk_live_9x2f…</b></div>
       <div class="env"><span class="k">MAIL_API_KEY</span>=<b>mk_7Qa1…</b></div>
