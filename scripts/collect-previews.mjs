@@ -27,7 +27,14 @@ const api = path => {
 }
 const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
-const prs = api(`repos/${repo}/pulls?state=open&per_page=100`)
+// 開いている PR をすべて読む(--paginate は 1 ページ目で止まることがあるので、ページを数える)
+const openPrs = []
+for (let page = 1; ; page++) {
+  const got = api(`repos/${repo}/pulls?state=open&per_page=100&page=${page}`)
+  openPrs.push(...got)
+  if (got.length < 100) break
+}
+const prs = openPrs
   .filter(pr => pr.head.repo?.full_name === pr.base.repo.full_name)
   .sort((a, b) => a.number - b.number)
 
@@ -43,7 +50,12 @@ for (const pr of prs) {
   if (runs.length) {
     const out = join(dist, 'pr', String(pr.number))
     const r = gh('run', 'download', String(runs[0].id), '--repo', repo, '--name', 'preview', '--dir', out)
-    state = r.ok && existsSync(join(out, 'index.html')) ? 'ok' : 'missing'
+    // 同じコミットの PR がほかにもあると、別の PR 向けにビルドされた成果物が見つかることがある。
+    // ビルドの base(/slide/pr/<番号>/)がこの PR のものかを確かめる
+    const ownBuild = r.ok && existsSync(join(out, 'index.html'))
+      && readdirSync(out, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(join(out, d.name, 'index.html')))
+        .every(d => readFileSync(join(out, d.name, 'index.html'), 'utf8').includes(`/pr/${pr.number}/${d.name}/`))
+    state = ownBuild ? 'ok' : 'missing'
     if (state !== 'ok') {
       console.error(`PR #${pr.number}: プレビューを取得できませんでした: ${r.err}`)
       rmSync(out, { recursive: true, force: true })
@@ -58,7 +70,7 @@ for (const pr of prs) {
       .map(d => d.name)
       .sort()
     : []
-  results.push({ number: pr.number, title: pr.title, url: pr.html_url, sha: pr.head.sha, state, decks })
+  results.push({ number: pr.number, title: pr.title, url: pr.html_url, sha: pr.head.sha, base: pr.base.ref, state, decks })
 }
 
 const label = { pending: 'ビルド待ち / 失敗', missing: '取得できず' }
@@ -109,6 +121,6 @@ if (process.env.GITHUB_STEP_SUMMARY) {
 
 // deploy.yml が公開のあとで PR にコメントするための結果(scripts/preview-comment.mjs が読む)
 if (process.env.PREVIEWS_JSON)
-  writeFileSync(process.env.PREVIEWS_JSON, `${JSON.stringify(results.map(({ number, sha, state, decks }) => ({ number, sha, state, decks })), null, 2)}\n`)
+  writeFileSync(process.env.PREVIEWS_JSON, `${JSON.stringify(results.map(({ number, sha, base, state, decks }) => ({ number, sha, base, state, decks })), null, 2)}\n`)
 
 console.log(`PR のプレビュー: ${results.filter(r => r.state === 'ok').length} / ${results.length} 件`)

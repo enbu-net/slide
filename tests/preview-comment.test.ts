@@ -19,9 +19,12 @@ test('only plain deck names are put into the comment', () => {
 test('comment lists changed decks first, then the rest and the index', () => {
   const body = commentBody({ site, number: 8, sha: '9bb8c2078ef00ca8', decks: ['final-presentation', 'intro'], changed: ['final-presentation'] })
   assert.ok(body.startsWith(`${MARKER}\n`))
-  assert.ok(body.indexOf('- [final-presentation](https://enbu-net.github.io/slide/pr/8/final-presentation/)') < body.indexOf('ほかのデッキ:'))
+  const changedLink = body.indexOf('- [final-presentation](https://enbu-net.github.io/slide/pr/8/final-presentation/)')
+  assert.ok(changedLink >= 0)
+  assert.ok(changedLink < body.indexOf('ほかのデッキ:'))
   assert.ok(body.includes('- [intro](https://enbu-net.github.io/slide/pr/8/intro/)'))
-  assert.ok(body.includes('一覧: https://enbu-net.github.io/slide/pr/8/'))
+  assert.ok(body.includes('この PR のデッキの一覧: https://enbu-net.github.io/slide/pr/8/'))
+  assert.ok(body.includes('PR のプレビューの一覧: https://enbu-net.github.io/slide/pr/'))
   assert.ok(body.includes('`9bb8c20`'))
 })
 

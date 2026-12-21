@@ -41,7 +41,7 @@ export function commentBody({ site, number, sha, decks, changed }) {
     lines.push('この PR で変更したデッキ:', '', ...changed.map(line), '')
   if (others.length)
     lines.push(changed.length ? 'ほかのデッキ:' : 'デッキ:', '', ...others.map(line), '')
-  lines.push(`一覧: ${base}/`, '', `\`${sha.slice(0, 7)}\` の時点のビルド。push するたびに、公開が終わるとこのコメントを書き換える。`)
+  lines.push(`この PR のデッキの一覧: ${base}/`, `PR のプレビューの一覧: ${site}/pr/`, '', `\`${sha.slice(0, 7)}\` の時点のビルド。push するたびに、公開が終わるとこのコメントを書き換える。`)
   return `${lines.join('\n')}\n`
 }
 
@@ -52,8 +52,8 @@ function main() {
     throw new Error('GITHUB_REPOSITORY, PAGES_URL, PREVIEWS が必要です')
 
   const gh = (args, input) => {
-    const r = spawnSync('gh', args, { encoding: 'utf8', input })
-    if (r.status !== 0) throw new Error(`gh ${args.join(' ')}: ${r.stderr}`)
+    const r = spawnSync('gh', args, { encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 })
+    if (r.error || r.status !== 0) throw new Error(`gh ${args.join(' ')}: ${r.error?.message ?? r.stderr}`)
     return r.stdout
   }
   // --paginate は 1 ページ目で止まることがあるので、ページを数えて読む
@@ -75,7 +75,8 @@ function main() {
       let body
       if (pr.state === 'ok') {
         const decks = (pr.decks ?? []).filter(isDeckName)
-        const files = changedPaths(all(`repos/${repo}/pulls/${pr.number}/files`))
+        // 公開したコミットでの変更を見る(PR の今の差分は、公開のあとで進んでいることがある)
+        const files = changedPaths(JSON.parse(gh(['api', `repos/${repo}/compare/${encodeURIComponent(pr.base)}...${pr.sha}`])).files ?? [])
         body = commentBody({ site, number: pr.number, sha: pr.sha, decks, changed: changedDecks(files, decks) })
       }
       else if (mine) {
