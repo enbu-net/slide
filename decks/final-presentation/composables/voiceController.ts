@@ -59,6 +59,7 @@ export class VoiceController {
   blocked = false
   phase: Phase = 'idle'
   private audio: AudioLike
+  /** 次のセリフをキャッシュに載せておくための要素(鳴らさない) */
   private prefetched: AudioLike | undefined
   private plannedEnd: number | undefined
   private timer: unknown
@@ -121,17 +122,10 @@ export class VoiceController {
     const pos = this.deps.position()
     if (pos.index < 0)
       return
-    const url = this.deps.src(pos.page, pos.index)
-    if (this.prefetched?.getAttribute('src') === url) {
-      this.audio.removeEventListener('ended', this.ended)
-      this.release(this.audio)
-      this.audio = this.prefetched
-      this.prefetched = undefined
-      this.audio.addEventListener('ended', this.ended)
-    }
-    else {
-      this.audio.src = url
-    }
+    // 鳴らすのはいつも同じ要素。iPhone の Safari は再生の許可を要素ごとに持つので、
+    // タップで許可された要素を差し替えると、次のセリフから止まってしまう。
+    // 先読みの要素は、ブラウザーのキャッシュに載せるためだけに使う
+    this.audio.src = this.deps.src(pos.page, pos.index)
     const mine = this.attempt
     this.plannedEnd = pos.plannedEnd
     this.phase = 'playing'

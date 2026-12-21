@@ -70,6 +70,8 @@ function simulate() {
   }
   let pos = 0
   const played: string[] = []
+  // 鳴らした音声要素(iPhone の Safari は再生の許可を要素ごとに持つので、1 つだけであってほしい)
+  const players = new Set<object>()
   let failPlay = false
 
   class FakeAudio implements AudioLike {
@@ -87,6 +89,7 @@ function simulate() {
         this.remaining = durations[name] * 1000 + LOAD_MS
         played.push(name)
       }
+      players.add(this)
       const left = this.remaining
       const startedPlaying = now
       this.ending = at(left, () => {
@@ -159,7 +162,7 @@ function simulate() {
       e.fn()
     }
   }
-  return { voice, runUntil, elapsed, get now() { return now }, get pos() { return pos }, get running() { return running }, played, failNext: (v: boolean) => { failPlay = v } }
+  return { voice, runUntil, elapsed, get now() { return now }, get pos() { return pos }, get running() { return running }, played, players, failNext: (v: boolean) => { failPlay = v } }
 }
 
 const segmentCount = Object.keys(durations).length
@@ -175,6 +178,7 @@ test('Space starts auto mode, which reads every line once and stops the timer at
   assert.equal(sim.pos, rows.length - 1)
   assert.equal(sim.played.length, segmentCount)
   assert.equal(new Set(sim.played).size, segmentCount)
+  assert.equal(sim.players.size, 1, 'every line plays on the element the first Space unlocked')
   assert.equal(sim.running, false)
   assert.equal(sim.voice.started, false)
   // タイマーは最初の音が出た時点から 900 秒(最初の読み込み待ちは含めない)
