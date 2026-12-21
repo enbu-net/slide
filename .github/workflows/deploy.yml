@@ -26,6 +26,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      previews: ${{ steps.previews.outputs.json }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,10 +47,19 @@ jobs:
 
       - run: pnpm run build --base /slide/
 
-      - run: node scripts/collect-previews.mjs
+      - id: previews
+        run: |
+          node scripts/collect-previews.mjs
+          # 公開のあとで PR にコメントするため、結果を次のジョブに渡す(Pages の成果物には入れない)
+          {
+            echo 'json<<PREVIEWS_EOF'
+            cat "$PREVIEWS_JSON"
+            echo 'PREVIEWS_EOF'
+          } >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
           PAGES_URL: https://${{ github.repository_owner }}.github.io/slide
+          PREVIEWS_JSON: ${{ runner.temp }}/previews.json
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -63,3 +74,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
+
+  # 公開が終わってから、開いている PR にプレビューの URL をコメントする(PR ごとに 1 件を書き換える)。
+  # main のスクリプトだけを実行し、PR のコードは動かさない。コメントに失敗しても公開はそのまま。
+  comment:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
+      - run: node scripts/preview-comment.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/slide
+          PREVIEWS: ${{ needs.build.outputs.previews }}
