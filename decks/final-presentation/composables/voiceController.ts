@@ -147,9 +147,19 @@ export class VoiceController {
     }).catch((e: unknown) => {
       if (mine !== this.attempt || (e as { name?: string } | null)?.name === 'AbortError')
         return
+      // 止まっている間を発表時間に含めない。再生できたら play() がタイマーを動かし直す
       this.blocked = true
+      if (this.auto && this.deps.running())
+        this.deps.toggleTimer()
       this.changed()
     })
+  }
+
+  /** 「読み上げを始める」: 一時停止中でも、今のセリフを頭から読み直す */
+  retry() {
+    this.paused = false
+    this.changed()
+    this.play()
   }
 
   /** 予定表と同じ絶対時刻まで待ってから、次の段階へ進む。 */

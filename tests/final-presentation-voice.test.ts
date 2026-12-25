@@ -162,7 +162,7 @@ function simulate() {
       e.fn()
     }
   }
-  return { voice, runUntil, elapsed, get now() { return now }, get pos() { return pos }, get running() { return running }, played, players, failNext: (v: boolean) => { failPlay = v } }
+  return { voice, runUntil, elapsed, get now() { return now }, get pos() { return pos }, get running() { return running }, goTo: (p: number) => { pos = p }, played, players, failNext: (v: boolean) => { failPlay = v } }
 }
 
 const segmentCount = Object.keys(durations).length
@@ -237,4 +237,51 @@ test('if narration cannot resume, the timer stops and the retry button shows', a
   await sim.runUntil(sim.now + 10)
   assert.equal(sim.voice.blocked, false)
   assert.equal(sim.running, true)
+})
+
+test('a line that fails mid-talk stops the timer, and retry carries on without counting the stall', async () => {
+  const sim = simulate()
+  sim.voice.space()
+  await sim.runUntil(60_000)
+  const page = sim.pos
+  sim.failNext(true)
+  // 次の段階に進んだところで再生に失敗する
+  while (sim.pos === page)
+    await sim.runUntil(sim.now + 100)
+  await sim.runUntil(sim.now + 10)
+  assert.equal(sim.voice.blocked, true)
+  assert.equal(sim.running, false)
+  const frozen = sim.elapsed()
+  await sim.runUntil(sim.now + 30_000)
+  assert.equal(sim.elapsed(), frozen)
+  sim.voice.space() // 一時停止してから
+  sim.failNext(false)
+  sim.voice.retry() // 「読み上げを始める」
+  await sim.runUntil(sim.now + 10)
+  assert.equal(sim.voice.blocked, false)
+  assert.equal(sim.running, true)
+  await sim.runUntil(Number.MAX_SAFE_INTEGER)
+  assert.equal(sim.pos, rows.length - 1)
+  assert.equal(sim.running, false)
+  assert.ok(Math.abs(sim.elapsed() - 900_000) < 1_000, `ended at ${sim.elapsed()}`)
+})
+
+test('retry after a paused, blocked first line anchors the schedule at that line', async () => {
+  const sim = simulate()
+  const later = rows.findIndex(r => r.page === 5 && r.click === 0)
+  sim.goTo(later)
+  sim.failNext(true)
+  sim.voice.space()
+  await sim.runUntil(sim.now + 10)
+  assert.equal(sim.voice.blocked, true)
+  assert.equal(sim.running, false)
+  sim.voice.space() // 一時停止
+  sim.failNext(false)
+  sim.voice.retry()
+  await sim.runUntil(sim.now + 10)
+  assert.equal(sim.running, true)
+  // 予定の長さで次の段階へ進む(1 ページめからの合計の時刻まで待たない)
+  const length = (rows[later].end - rows[later].start) * 1000
+  await sim.runUntil(sim.now + length + 1_000)
+  assert.equal(sim.pos, later + 1)
 })

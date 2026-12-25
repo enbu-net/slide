@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- 再生・一時停止の表示は出さない。ブラウザーが音声の再生を止めたときだけ、再開のボタンを出す -->
-  <button v-if="state.blocked" class="biim-voice start" @click="state.paused ? voice.resume() : voice.play()">▶ 読み上げを始める</button>
+  <button v-if="state.blocked" class="biim-voice start" @click="voice.retry()">▶ 読み上げを始める</button>
   <!-- キーボードのない端末向け。始める前だけ、字幕の吹き出しをタップしても始まる(見た目には何も出さない) -->
   <button v-else-if="state.waitingForStart" class="biim-voice-tap" aria-label="読み上げを始める" @click="voice.start()" />
 </template>
