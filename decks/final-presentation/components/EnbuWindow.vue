@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // enbu デスクトップアプリの画面のモック(文言は enbu の web/messages/ja.json に合わせる)
-withDefaults(defineProps<{ title?: string, width?: string }>(), { title: 'enbu', width: '30rem' })
+withDefaults(defineProps<{ title?: string, width?: string }>(), { title: 'enbu', width: '100%' })
 </script>
 
 <template>
@@ -27,11 +27,11 @@ withDefaults(defineProps<{ title?: string, width?: string }>(), { title: 'enbu',
   padding: 0.35rem 0.8rem;
   background: #f3f4f6;
   border-bottom: 1px solid #e5e7eb;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: bold;
   color: #374151;
 }
 .bar i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #d1d5db; }
 .bar span { margin-left: 0.5rem; }
-.body { padding: 0.7rem 1rem 0.9rem; font-size: 1.05rem; line-height: 1.45; }
+.body { padding: 0.7rem 1rem 0.9rem; font-size: 1.3rem; line-height: 1.45; }
 </style>

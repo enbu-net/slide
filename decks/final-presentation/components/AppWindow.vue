@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // ほかのツールの画面のイメージ(説明用に描いたもので、実物の画面そのものではない)
-withDefaults(defineProps<{ title: string, icon?: string, width?: string, head?: string }>(), { icon: '', width: '24rem', head: '#f3f4f6' })
+withDefaults(defineProps<{ title: string, icon?: string, width?: string, head?: string }>(), { icon: '', width: '100%', head: '#f3f4f6' })
 </script>
 
 <template>
@@ -26,10 +26,10 @@ withDefaults(defineProps<{ title: string, icon?: string, width?: string, head?: 
   gap: 0.35rem;
   padding: 0.35rem 0.8rem;
   border-bottom: 1px solid #e5e7eb;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: bold;
 }
 .bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #d1d5db; }
 .bar span { margin-left: 0.4rem; }
-.body { padding: 0.6rem 0.9rem; font-size: 1.05rem; line-height: 1.45; }
+.body { padding: 0.6rem 0.9rem; font-size: 1.3rem; line-height: 1.45; }
 </style>

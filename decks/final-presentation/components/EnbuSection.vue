@@ -27,8 +27,8 @@ const title = sections[props.n - 1]
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 0 4rem;
+  gap: 2.5rem;
+  padding: 0 3rem;
   background: #1e293b;
   color: #f8fafc;
 }
@@ -39,9 +39,11 @@ const title = sections[props.n - 1]
   color: #fda4af;
   font-family: var(--slidev-code-font-family, monospace);
 }
+.main { flex: 1; min-width: 0; }
 .title {
   margin-top: 0.6rem;
-  font-size: 3.2rem;
+  white-space: nowrap;
+  font-size: 2.4rem;
   font-weight: bold;
   line-height: 1.2;
 }
@@ -50,8 +52,10 @@ const title = sections[props.n - 1]
   margin: 0;
   padding: 0 0 0 1.6rem;
   border-left: 2px solid #475569;
-  font-size: 1.45rem;
-  line-height: 1.6;
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  line-height: 1.75;
+  white-space: nowrap;
   color: #cbd5e1;
 }
 .toc li { display: flex; gap: 0.6rem; }
