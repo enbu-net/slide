@@ -6,6 +6,7 @@ enbu のスライド置き場。[Slidev](https://sli.dev/) で作っていて、
 |---|---|---|
 | `decks/intro/` | enbu の紹介(biim スタイル) | https://enbu-net.github.io/slide/intro/ |
 | `decks/sechack/` | SecHack365 の 10 分発表(biim スタイル、1 ページ 1 メッセージ) | https://enbu-net.github.io/slide/sechack/ |
+| `decks/final-presentation/` | 最終発表の 15 分発表(biim スタイル、あかねボイスで最初から最後まで通せる) | https://enbu-net.github.io/slide/final-presentation/ |
 | `decks/workflow/` | `init` / `add` / `pull` / `sync` の流れのアニメーション | https://enbu-net.github.io/slide/workflow/ |
 
 https://enbu-net.github.io/slide/ に一覧が出る。
@@ -21,6 +22,7 @@ PR ごとに `preview.yml` が読み取り権限だけでビルドし、`deploy.
 pnpm install
 pnpm dev:intro      # 紹介スライドを開く
 pnpm dev:sechack    # SecHack365 の 10 分発表を開く
+pnpm dev:final      # 最終発表(15 分)を開く
 pnpm dev:workflow   # workflow のスライドを開く
 pnpm build          # すべてのデッキを dist/<名前>/ にビルドし、dist/index.html に一覧を作る
 ```
@@ -64,3 +66,30 @@ sechack の右側の予定表はクリック段階ごとに分かれる。ペー
 - セリフ欄はスライド末尾のノート(`<!-- -->`)。1 行 1 コメントで、`[click:N]` で N クリック目に出す
 - タイマーは最初に先へ進んだときに自動で始まる。`s` で開始/停止、`r` でリセット(停止中のみ)
 - `components/Enbu*.vue` はこのデッキの図の部品(`EnbuStage` は中身を中央に置いて拡大、`EnbuBox` は箱、`EnbuArrow` は矢印)
+
+### final-presentation(最終発表 15 分)
+
+`decks/final-presentation/` は sechack の外枠と部品をコピーし、読み上げを最初から ON にしたもの。
+
+- 開いたらスペースキーで再生が始まる(再生中・一時停止中の表示は出さない)。キーボードのない端末では、始める前に字幕の吹き出しをタップしても始まる。あかねボイスの読み上げとタイマーが動き、
+  予定表どおりに最後まで自動で進んで、ちょうど 15:00 で止まる。字幕は下の吹き出しに出る。
+- 再生中のスペースは一時停止、もう一度押すと再開。矢印キーで前後に動くと、移動先のセリフから読む。
+- `a` キーでオートモードを切り替える(オフならスペースで 1 段階ずつ進めて読む)。`v` キーで読み上げを ON / OFF。
+  URL に `?voice=manual` でオートなし、`?voice=off` で読み上げなしで開く。
+- デモの待ち時間はない。全ページの `est` は「セリフ + 0.6 秒の間」の切り上げで、余った秒を長いページから
+  1 秒ずつ配り、合計をちょうど 900 秒にする。
+
+- ノートは 1 行が 1 つの字幕で、1 行ごとに 1 クリック進む。`[click:N]` はその行が N クリック目だという印で、スライド側の `v-click` も同じ番号にそろえる。
+- `{表示|読み}` と書くと、字幕には「表示」、読み上げには「読み」を使う(例: `{SOPS|ソップス}`)。
+- Rego のコードは `setup/shiki.ts` に足した文法で色分けする(Shiki に Rego の文法がないため)。
+
+ノートを変えたら音声を作り直す(aoikane と FFmpeg が必要)。足りない・オーバーするときは止まるので、台本を直す。
+原稿は `script.md`(参考文献は `references.md`)で、`python3 scripts/final-presentation-script.py` で slides.md から作り直す。
+
+```sh
+aoikane serve --listen 127.0.0.1:18080   # 別の端末で
+python3 scripts/final-presentation-voice.py --rate 1.25            # 音声と est / clickEst を更新
+python3 scripts/final-presentation-voice.py --measure              # 長さを測るだけ
+```
+
+`voice-durations.json` に各セリフの実測の長さが入り、`pnpm test` が「合計 900 秒」「どの段階も音声 + 間が収まる」を確かめる。
