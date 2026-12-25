@@ -84,8 +84,8 @@ section: 1
 -->
 ---
 title: どうやって共有しているか
-est: 0:51
-clickEst: [6.27, 15.637, 20.915, 28.052, 35.784, 43.442, 51]
+est: 0:50
+clickEst: [6.147, 15.33, 20.505, 27.502, 35.083, 42.59, 50]
 section: 1
 ---
 
@@ -121,46 +121,35 @@ IPAは2024年に、企業の営業秘密の管理を調べました。
 -->
 ---
 title: 開発の現場の機密情報
-est: 0:45
-clickEst: [7.726, 16.229, 23.027, 30.025, 39.281, 45]
+est: 0:40
+clickEst: [7.462, 11.944, 18.51, 26.893, 34.21, 40]
 section: 1
 ---
 
 <EnbuStage :zoom="1.1">
 
-<div class="lead">開発では、機密情報を<span class="hl on">設定ファイルにまとめる</span></div>
+<div class="lead">開発では、<span class="hl on">いろいろな機密情報</span>を扱う</div>
 
-<div class="flex items-center justify-center gap-6">
-  <div class="flex flex-col gap-2" style="width: 15rem">
-    <div class="card text-left">🔑 APIキー<div class="text-base">外部のサービスを使うためのパスワード</div></div>
-    <div class="card text-left">🗄️ データベースのパスワード</div>
-    <div class="card text-left">📜 サーバーの証明書の鍵</div>
-  </div>
-  <div>
-    <AppWindow title=".env" icon="📄" width="24rem">
-      <div class="env"><span class="k">DATABASE_URL</span>=postgres://app:<b>p4ss…</b>@db</div>
-      <div class="env"><span class="k">STRIPE_KEY</span>=<b>sk_live_9x2f…</b></div>
-      <div class="env"><span class="k">MAIL_API_KEY</span>=<b>mk_7Qa1…</b></div>
-    </AppWindow>
-    <div class="text-base text-center mt-2">1行が1つの変数。アプリを動かすには、チームの全員がこのファイルを持つ</div>
-  </div>
+<div class="grid grid-cols-3 gap-3">
+  <div class="card text-left">🔑 APIキー<div class="text-base">外部のサービスを使うためのパスワード</div></div>
+  <div class="card text-left">🗄️ データベースのパスワード<div class="text-base">お客さまのデータへの入口</div></div>
+  <div class="card text-left">📜 証明書と秘密鍵<div class="text-base">サーバーが本物だと示す</div></div>
+  <div class="card text-left">🖥️ SSHの鍵<div class="text-base">サーバーにログインする</div></div>
+  <div class="card text-left">☁️ クラウドの認証情報<div class="text-base">サーバーを借りて動かす</div></div>
+  <div class="card text-left">⚙️ 設定ファイル<div class="text-base">.envなど、値をまとめたファイル</div></div>
 </div>
+
+<div class="benefit">形はばらばら。でも、チームの必要な人はみんな持っていないといけない</div>
 
 </EnbuStage>
 
-<style>
-.env { font-family: var(--slidev-code-font-family, monospace); font-size: 1rem; white-space: nowrap; }
-.env .k { color: #1d4ed8; }
-.env b { color: #b91c1c; }
-</style>
-
 <!--
 なかでもソフトウェア開発の現場では、多くの人と機密情報を共有します。
-開発では、APIキーや、データベースのパスワード、サーバーの証明書の鍵を扱います。
+開発で扱う機密情報は、いろいろです。
 APIキーは、外部のサービスを使うための、パスワードのようなものです。
-[click:3] これらは、.envと呼ばれる設定ファイルにまとめて書くことがよくあります。
-.envには、名前と値の組が1行ずつ並びます。この1行を、変数と呼びます。
-チームの全員が、このファイルを持っている必要があります。
+データベースのパスワードや、サーバーの証明書と秘密鍵、ログインに使うSSHの鍵もあります。
+クラウドの認証情報や、値をまとめた.envのような設定ファイルもそうです。
+チームの必要な人は、みんなこれを持っている必要があります。
 -->
 ---
 title: §2：今の共有のしかた
@@ -173,12 +162,12 @@ sectionDivider: true
 <EnbuSection :n="2" />
 
 <!--
-次に、開発の現場での.envの共有のしかたを、5つの場面で見ていきます。
+次に、こうした機密情報を、今どう共有しているかを、5つの場面で見ていきます。
 -->
 ---
 title: 場面1：チャットに貼る
-est: 0:42
-clickEst: [10.794, 15.377, 23.492, 29.753, 37.216, 42]
+est: 0:41
+clickEst: [10.664, 15.119, 23.008, 29.094, 36.35, 41]
 section: 2
 ---
 
@@ -189,7 +178,7 @@ section: 2
 <div class="flex items-center justify-center gap-5">
   <div class="chat" style="width: 21rem">
     <div class="chat-head"># dev-team</div>
-    <div class="msg"><b>先輩</b>新しい.envです。これで動くはず<code>STRIPE_KEY=sk_live_9x2f…</code></div>
+    <div class="msg"><b>先輩</b>本番サーバーの鍵と、決済のAPIキーです<span class="file">🔑 deploy_key</span><code>STRIPE_KEY=sk_live_9x2f…</code></div>
     <div class="msg"><b>新人</b>ありがとうございます！</div>
   </div>
   <div class="flex flex-col gap-3" style="width: 17rem">
@@ -203,7 +192,7 @@ section: 2
 </EnbuStage>
 
 <!--
-1つめは、チャットに貼る方法です。新しく入った人に、先輩がSlackで.envの中身を送ります。
+1つめは、チャットに貼る方法です。新しく入った人に、先輩がSlackで鍵やAPIキーを送ります。
 [click:1] すぐに送れて、追加の費用もかかりません。
 [click:2] ただし、Slackの有料プランは、標準の設定では、メッセージを消さずに残し続けます。
 残っている限り、あとから不正にログインされたときに読まれてしまいます。
@@ -212,8 +201,8 @@ section: 2
 -->
 ---
 title: 場面2：Gitに入れる
-est: 0:46
-clickEst: [7.315, 14.085, 18.598, 25.74, 37.544, 46]
+est: 0:45
+clickEst: [7.56, 14.112, 18.48, 25.392, 36.816, 45]
 section: 2
 ---
 
@@ -223,9 +212,9 @@ section: 2
 
 <div class="flex items-center justify-center gap-5">
   <AppWindow title="Add config" icon="🐙" width="19rem">
+    <div class="diff add">+ config/secrets.yml</div>
+    <div class="diff add">+ deploy/id_ed25519</div>
     <div class="diff add">+ .env</div>
-    <div class="diff add">+ STRIPE_KEY=sk_live_9x2f…</div>
-    <div class="diff add">+ MAIL_API_KEY=mk_7Qa1…</div>
   </AppWindow>
   <div class="flex flex-col gap-3">
     <div class="stat" style="width: 18rem">
@@ -249,7 +238,7 @@ section: 2
 </style>
 
 <!--
-2つめは、ソースコードと一緒に、.envをGitに入れて共有する方法です。
+2つめは、ソースコードと一緒に、鍵や設定ファイルをGitに入れて共有する方法です。
 Gitは、ソースコードの変更を記録して、チームで共有する仕組みです。
 GitHubは、その代表的な置き場所です。
 [click:3] セキュリティ企業のGitGuardianが、GitHubで公開されているコードを調べました。
@@ -302,11 +291,11 @@ section: 2
 
 <div class="flex items-center justify-center gap-5">
   <div class="term" style="width: 21rem">
-    <div><span class="ps">$</span> sops --encrypt .env &gt; .env.enc</div>
-    <div><span class="ps">$</span> git add .env.enc</div>
+    <div><span class="ps">$</span> sops --encrypt secrets.yaml &gt; secrets.enc.yaml</div>
+    <div><span class="ps">$</span> git add secrets.enc.yaml</div>
     <div class="cm"># 新しい人を設定に足して</div>
     <div class="cm"># ファイルを暗号化し直す</div>
-    <div><span class="ps">$</span> sops updatekeys .env.enc</div>
+    <div><span class="ps">$</span> sops updatekeys secrets.enc.yaml</div>
   </div>
   <div class="flex flex-col gap-3" style="width: 17rem">
     <div class="card text-left" style="border-color: #16a34a"><span class="ok-mark">良い点</span><div>無料で、専用のサーバーが要らない</div></div>
@@ -339,7 +328,8 @@ section: 2
 
 <div class="flex items-center justify-center gap-5">
   <AppWindow title="共有の設定" icon="🔐" width="19rem">
-    <div class="ui-row"><span>📄 開発用の.env</span></div>
+    <div class="ui-row"><span>🔑 本番のAPIキー</span></div>
+    <div class="ui-row"><span>📜 サーバーの証明書</span></div>
     <div class="ui-muted mt-1">共有する相手</div>
     <div class="ui-row"><span>👩 社員12人</span><span class="ui-tag ok">契約済み</span></div>
     <div class="ui-row"><span>🧑‍🎓 インターン3人</span><span class="ui-tag">追加の契約が要ることも</span></div>
@@ -490,7 +480,7 @@ section: 3
 <div class="overview">
   <div class="overview-pc">
     <div class="font-bold text-lg">🧑‍💻 AliceさんのPC</div>
-    <div class="overview-file">📄 .envや証明書</div>
+    <div class="overview-file">🔑 鍵・証明書・設定ファイル</div>
     <div class="overview-app">💃 enbu <small>暗号化して電子署名</small></div>
   </div>
   <EnbuArrow label="🔒 + ㊞" flow color="#dd2e44" size="3rem" />
@@ -599,8 +589,8 @@ section: 3
 -->
 ---
 title: はなこさんが共有する
-est: 0:16
-clickEst: [6.737, 16]
+est: 0:22
+clickEst: [7.35, 16.406, 22]
 section: 3
 ---
 
@@ -612,6 +602,7 @@ section: 3
   <EnbuWindow title="共有ファイル" width="24rem">
     <div class="ui-row"><span>📄 .env</span><span class="ui-tag">この端末で変更あり</span></div>
     <div class="ui-row"><span>📜 certs/server.pem</span><span class="ui-tag ok">この端末で変更なし</span></div>
+    <div class="ui-row"><span>🔑 deploy/id_ed25519</span><span class="ui-tag ok">この端末で変更なし</span></div>
     <div class="flex flex-wrap gap-2 mt-2"><span class="ui-btn">追跡を開始</span><span class="ui-btn primary pressed">変更を送信</span><span class="ui-btn">この端末に保存</span></div>
   </EnbuWindow>
   <EnbuWindow title=".env の変数を編集" width="19rem">
@@ -624,8 +615,9 @@ section: 3
 </EnbuStage>
 
 <!--
-共有するファイルを選んで、「変更を送信」を押せば、共有は終わりです。
-[click:1] 値は、アプリの画面で編集できます。ふだんは伏せ字なので、画面共有の最中でも安心です。
+鍵でも証明書でも、共有するファイルを選んで「変更を送信」を押すだけです。
+[click:1] .envのような設定ファイルは、名前と値の組、つまり変数を、アプリの画面で編集できます。
+ふだんは伏せ字なので、画面共有の最中でも安心です。
 -->
 ---
 title: 仲間を迎える
@@ -662,8 +654,8 @@ section: 3
 -->
 ---
 title: 開発の流れに組み込む
-est: 0:30
-clickEst: [5.061, 12.494, 19.022, 24.719, 30]
+est: 0:31
+clickEst: [5.025, 13.619, 20.1, 25.756, 31]
 section: 3
 ---
 
@@ -683,15 +675,15 @@ section: 3
 
 <!--
 エンジニアは、ふだんの開発の流れにも組み込めます。
-[click:1] enbu runを使うと、値をファイルに書かずに、アプリに直接渡して起動できます。
+[click:1] たとえばenbu runを使うと、.envの値をファイルに書かずに、アプリに直接渡して起動できます。
 ファイルに書かないので、場面2のように、Gitに入れてしまうこともありません。
 [click:3] AIに作業を任せるときは、許可した変数だけを渡します。
 AIとのやり取りに値が出ても、自動で伏せ字にします。
 -->
 ---
 title: 同時に書き換えても消えない
-est: 0:22
-clickEst: [6.457, 13.841, 22]
+est: 0:25
+clickEst: [6.545, 17.077, 25]
 section: 3
 ---
 
@@ -704,20 +696,20 @@ section: 3
     <div class="card text-left">🧑‍💻 Aliceさん：<code>DB_URL</code>を変更</div>
     <div class="card text-left">👩‍💻 Bobさん：<code>MAIL_KEY</code>を追加</div>
   </div>
-  <EnbuArrow label="変数ごとにまとめる" color="#16a34a" size="4rem" />
+  <EnbuArrow label="変数・行ごとにまとめる" color="#16a34a" size="4rem" />
   <div class="card text-left" style="border-color: #16a34a">
     <div><code>DB_URL</code>=新しい値 ✅</div>
     <div><code>MAIL_KEY</code>=追加した値 ✅</div>
-    <div class="text-base mt-1">同じ変数がぶつかったら、両方を残して選ぶ</div>
+    <div class="text-base mt-1">同じところがぶつかったら、両方を残して選ぶ</div>
   </div>
 </div>
 
 </EnbuStage>
 
 <!--
-AliceさんとBobさんが、同じ.envを同時に書き換えたとします。
-[click:1] enbuは、変数ごとに自動でまとめます。どちらの変更も消えません。
-同じ変数がぶつかったときは、上書きせずに両方を残して、どちらにするかを選んでもらいます。
+AliceさんとBobさんが、同じ設定ファイルを同時に書き換えたとします。
+[click:1] enbuは、.envなら変数ごと、ほかの文字のファイルなら行ごとに、自動でまとめます。どちらの変更も消えません。
+同じところがぶつかったときは、上書きせずに両方を残して、どちらにするかを選んでもらいます。
 -->
 ---
 title: 抜けた人には届かない
@@ -822,8 +814,8 @@ WindowsやLinuxではTPM、Macでは{Secure Enclave|セキュアエンクレー�
 -->
 ---
 title: 量子コンピューターに備える
-est: 0:43
-clickEst: [9.617, 20.561, 26.972, 32.983, 43]
+est: 0:42
+clickEst: [9.393, 20.083, 26.345, 32.215, 42]
 section: 4
 ---
 
@@ -895,8 +887,8 @@ Regoは、大きなシステムの権限管理で広く使われている言語�
 -->
 ---
 title: 壊れにくく作る
-est: 0:49
-clickEst: [8.244, 16.562, 23.923, 32.806, 39.75, 49]
+est: 0:48
+clickEst: [8.076, 16.224, 23.435, 32.136, 38.938, 48]
 section: 4
 ---
 
